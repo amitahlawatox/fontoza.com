@@ -71,13 +71,25 @@ const related = getRelatedStyles(style.id).slice(0, 6);
 const faqs = content?.faqs ?? [];
 const longDescription = content?.longDescription ?? '';
 const examples = content?.examples ?? [];
-const symbolCollection = {
+const quickAnswer = content?.quickAnswer;
+const symbolCollectionBase = {
   'hearts-text': { href: '/symbols/heart-symbols/', label: 'heart symbols', preview: '♡ ♥ 💖' },
   'stars-text': { href: '/symbols/star-symbols/', label: 'star symbols', preview: '★ ☆ ✨' },
   'flowers-text': { href: '/symbols/flower-symbols/', label: 'flower symbols', preview: '✿ ❀ 🌸' },
   'crown-text': { href: '/symbols/crown-symbols/', label: 'crown symbols', preview: '♛ ♕ 👑' },
   'aesthetic-text': { href: '/symbols/aesthetic-symbols/', label: 'aesthetic symbols', preview: '✧ ♡ ✦' },
 }[style.id as 'hearts-text' | 'stars-text' | 'flowers-text' | 'crown-text' | 'aesthetic-text'];
+
+const symbolCollection = symbolCollectionBase
+  ?? (style.id.includes('hearts')
+    ? { href: '/symbols/heart-symbols/', label: 'heart symbols', preview: '♥ ♡ ❥' }
+    : style.id.includes('stars')
+      ? { href: '/symbols/star-symbols/', label: 'star symbols', preview: '★ ☆ ✦' }
+      : style.id.includes('flowers')
+        ? { href: '/symbols/flower-symbols/', label: 'flower symbols', preview: '✿ ❀ ❁' }
+        : style.id.includes('crown')
+          ? { href: '/symbols/crown-symbols/', label: 'crown symbols', preview: '♛ ♕ 👑' }
+          : undefined);
 
 const category = CATEGORIES_BY_ID[
   style.category === 'script' ? 'script-fonts'
@@ -136,6 +148,18 @@ const schemaList = [
     <p class="mb-8 text-base text-[var(--color-text-muted)]">
       {intro}
     </p>
+
+    {quickAnswer && (
+      <aside class="mb-8 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-5 dark:border-indigo-900/50 dark:bg-indigo-950/20">
+        <h2 class="text-lg font-bold text-[var(--color-text)]">{quickAnswer.heading}</h2>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">{quickAnswer.text}</p>
+        {quickAnswer.exampleText && (
+          <p class="mt-3 break-words text-xl font-semibold text-[var(--color-text)]">
+            {transform(quickAnswer.exampleText, style.map, style.decorator)}
+          </p>
+        )}
+      </aside>
+    )}
 
     <!-- Main converter -->
     <SingleStyleConverter
@@ -227,6 +251,15 @@ const schemaList = [
           ))}
         </div>
       </section>
+    )}
+
+    {category && (
+      <p class="mt-6 text-sm text-[var(--color-text-muted)]">
+        Want more options in the same group?
+        <a class="ml-1 font-semibold text-[var(--color-accent)] hover:underline" href={`/category/${category.id}/`}>
+          Browse more {category.name.toLowerCase()}.
+        </a>
+      </p>
     )}
 
     <div class="mt-10">

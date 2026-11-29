@@ -50,10 +50,10 @@ const DECORATORS: Record<string, (text: string) => string> = {
 
   aestheticSpace: (text) => [...text].join(' '),
 
-  // Pass-through (for circled-bold, monospace-bold, etc.)
+  // Pass-through for generated combinations that only need a mapped alphabet.
   passthrough: (text) => text,
 
-  // Small caps uppercase helper (used by small-caps-bold)
+  // Uppercase helper retained for generated transform combinations.
   uppercaseDecorator: (text) => text.toUpperCase(),
 
   // Zalgo — deterministic light version (uses fixed seed for SSR consistency)

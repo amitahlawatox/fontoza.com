@@ -12,6 +12,15 @@ const requiredRedirects = new Map([
   ['/fonts/bold-sans-italic/', '/fonts/sans-bold-italic/'],
   ['/fonts/bold-underline/', '/fonts/bold-underline-text/'],
   ['/fonts/gothic-underline/', '/fonts/gothic-bold-underline/'],
+  ['/fonts/double-struck-bold/', '/fonts/double-struck-underline/'],
+  ['/fonts/small-caps-bold/', '/fonts/small-caps/'],
+  ['/fonts/circled-bold/', '/fonts/circled-text/'],
+  ['/fonts/upside-down-bold/', '/fonts/upside-down-text/'],
+  ['/fonts/fullwidth-bold/', '/fonts/fullwidth-text/'],
+  ['/fonts/superscript-italic/', '/fonts/superscript-text/'],
+  ['/fonts/parenthesized-bold/', '/fonts/parenthesized-text/'],
+  ['/fonts/monospace-bold/', '/fonts/monospace-font/'],
+  ['/fonts/subscript-underline/', '/fonts/subscript-text/'],
 ]);
 
 async function walk(directory) {

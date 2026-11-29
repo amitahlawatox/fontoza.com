@@ -15,25 +15,17 @@ const platformLinks = [
   { label: 'TikTok Fonts', href: '/platform/tiktok-font-generator/' },
   { label: 'Discord Fonts', href: '/platform/discord-font-generator/' },
   { label: 'Twitter / X Fonts', href: '/platform/twitter-font-generator/' },
-  { label: 'Roblox Fonts', href: '/platform/roblox-font-generator/' },
-  { label: 'Twitch Fonts', href: '/platform/twitch-font-generator/' },
-  { label: 'LinkedIn Fonts', href: '/platform/linkedin-font-generator/' },
-  { label: 'Telegram Fonts', href: '/platform/telegram-font-generator/' },
 ];
 
-const toolLinks = [
-  { label: 'Font Generator', href: '/' },
-  { label: 'All Font Styles', href: '/fonts/' },
-  { label: 'Copy & Paste Symbols', href: '/symbols/' },
-  { label: 'Heart Symbols', href: '/symbols/heart-symbols/' },
-  { label: 'Star Symbols', href: '/symbols/star-symbols/' },
-  { label: 'Flower Symbols', href: '/symbols/flower-symbols/' },
-  { label: 'Crown Symbols', href: '/symbols/crown-symbols/' },
-  { label: 'Aesthetic Symbols', href: '/symbols/aesthetic-symbols/' },
-  { label: 'Arrow Symbols', href: '/symbols/arrow-symbols/' },
-  { label: 'Word Counter', href: '/tools/word-counter/' },
-  { label: 'Character Counter', href: '/tools/character-counter/' },
-  { label: 'Password Generator', href: '/tools/password-generator/' },
+const categoryLinks = [
+  { label: 'Script Fonts', href: '/category/script-fonts/' },
+  { label: 'Decorative Fonts', href: '/category/decorative-fonts/' },
+  { label: 'Effect Fonts', href: '/category/effect-fonts/' },
+  { label: 'Geometric Fonts', href: '/category/geometric-fonts/' },
+  { label: 'Bold Styles', href: '/category/bold-styles/' },
+  { label: 'Width Styles', href: '/category/width-styles/' },
+  { label: 'Transform Styles', href: '/category/transform-styles/' },
+  { label: 'All Symbols', href: '/symbols/' },
   { label: 'All Tools', href: '/tools/' },
 ];
 
@@ -184,13 +176,13 @@ const year = new Date().getFullYear();
         </ul>
       </div>
 
-      <!-- Tools -->
+      <!-- Categories -->
       <div>
         <h3 class="mb-4 text-xs font-bold uppercase tracking-widest text-[var(--color-text)]">
-          Tools
+          Browse by Category
         </h3>
         <ul class="space-y-2.5">
-          {toolLinks.map(link => (
+          {categoryLinks.map(link => (
             <li>
               <a
                 href={link.href}

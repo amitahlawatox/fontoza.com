@@ -258,6 +258,13 @@ const TOOL_META: Record<string, { title: string; description: string }> = {
   },
 };
 
+function brandedTitle(primary: string, fallback: string, max = 60): string {
+  const suffix = ' | Fontoza';
+  if (`${primary}${suffix}`.length <= max) return `${primary}${suffix}`;
+  if (`${fallback}${suffix}`.length <= max) return `${fallback}${suffix}`;
+  return `${fallback.slice(0, max - suffix.length).trimEnd()}${suffix}`;
+}
+
 function truncate(str: string, max: number): string {
   if (str.length <= max) return str;
   return str.slice(0, max - 1) + '…';
@@ -268,7 +275,7 @@ export function generateStyleMeta(style: StyleDefinition): PageMeta {
 
   const title = override
     ? override.title
-    : truncate(`${style.name} Generator — Copy & Paste Unicode | Fontoza`, 60);
+    : brandedTitle(`${style.name} Generator - Copy & Paste Unicode`, `${style.name} Generator`);
 
   const description = override
     ? override.description
@@ -290,7 +297,7 @@ export function generateCategoryMeta(category: CategoryDefinition): PageMeta {
 
   const title = override
     ? override.title
-    : truncate(`${category.name} Generator — Unicode Text Styles | Fontoza`, 60);
+    : brandedTitle(`${category.name} Generator - Unicode Text Styles`, `${category.name} Styles`);
 
   const description = override
     ? override.description
@@ -312,7 +319,7 @@ export function generatePlatformMeta(platform: PlatformDefinition): PageMeta {
 
   const title = override
     ? override.title
-    : truncate(`${platform.name} — Unicode Fonts | Fontoza`, 60);
+    : brandedTitle(`${platform.name} - Unicode Fonts`, platform.name);
 
   const description = override
     ? override.description
@@ -338,7 +345,7 @@ export function generateToolMeta(tool: {
 
   const title = override
     ? override.title
-    : truncate(`${tool.name} — Free Online Tool | Fontoza`, 60);
+    : brandedTitle(`${tool.name} - Free Online Tool`, tool.name);
 
   const description = override
     ? override.description
