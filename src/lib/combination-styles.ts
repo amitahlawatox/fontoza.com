@@ -125,7 +125,6 @@ const KEPT_COMBINATION_IDS = new Set<string>([
   'cursive-moon',
   'bold-gothic-stars',
   'sans-italic-crown',
-  'subscript-underline',
   // 2026-08-10 pilot: each has distinct first-page GSC demand.
   'italic-hearts',
   'cursive-crown',
@@ -187,7 +186,6 @@ const RELATED_STYLE_IDS: Record<string, string[]> = {
   'cursive-moon': ['cursive-font', 'cursive-fire', 'cursive-rainbow', 'cursive-flowers', 'cursive-crown', 'stars-text'],
   'bold-gothic-stars': ['bold-gothic-font', 'gothic-font', 'stars-text', 'crown-text', 'bold-text', 'cursive-flowers'],
   'sans-italic-crown': ['sans-italic', 'crown-text', 'cursive-crown', 'sans-italic-sparkles', 'italic-font', 'sans-serif-font'],
-  'subscript-underline': ['subscript-text', 'underline-text', 'superscript-text', 'double-underline-text', 'small-caps', 'monospace-underline'],
   'italic-hearts': ['italic-font', 'hearts-text', 'cursive-font', 'bold-italic-font', 'sans-italic', 'cursive-flowers'],
   'cursive-crown': ['cursive-font', 'crown-text', 'cursive-fire', 'cursive-rainbow', 'cursive-moon', 'cursive-flowers'],
   'sans-italic-sparkles': ['sans-italic', 'sparkles-text', 'sans-serif-font', 'italic-font', 'sans-italic-crown', 'cursive-flowers'],

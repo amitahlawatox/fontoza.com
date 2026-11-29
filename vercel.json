@@ -76,6 +76,46 @@
       "permanent": true
     },
     {
+      "source": "/fonts/small-caps-bold/",
+      "destination": "/fonts/small-caps/",
+      "permanent": true
+    },
+    {
+      "source": "/fonts/circled-bold/",
+      "destination": "/fonts/circled-text/",
+      "permanent": true
+    },
+    {
+      "source": "/fonts/upside-down-bold/",
+      "destination": "/fonts/upside-down-text/",
+      "permanent": true
+    },
+    {
+      "source": "/fonts/fullwidth-bold/",
+      "destination": "/fonts/fullwidth-text/",
+      "permanent": true
+    },
+    {
+      "source": "/fonts/superscript-italic/",
+      "destination": "/fonts/superscript-text/",
+      "permanent": true
+    },
+    {
+      "source": "/fonts/parenthesized-bold/",
+      "destination": "/fonts/parenthesized-text/",
+      "permanent": true
+    },
+    {
+      "source": "/fonts/monospace-bold/",
+      "destination": "/fonts/monospace-font/",
+      "permanent": true
+    },
+    {
+      "source": "/fonts/subscript-underline/",
+      "destination": "/fonts/subscript-text/",
+      "permanent": true
+    },
+    {
       "source": "/fonts/bold/",
       "destination": "/fonts/bold-text/",
       "permanent": true
@@ -646,8 +686,8 @@
       "permanent": true
     },
     {
-      "source": "/fonts/double-struck-underline/",
-      "destination": "/fonts/double-struck/",
+      "source": "/fonts/double-struck-bold/",
+      "destination": "/fonts/double-struck-underline/",
       "permanent": true
     },
     {

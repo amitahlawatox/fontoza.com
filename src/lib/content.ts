@@ -5,6 +5,7 @@ export interface StyleContent {
   heading?: string;
   intro?: string;
   examples?: Array<{ label: string; text: string; useCase: string }>;
+  quickAnswer?: { heading: string; text: string; exampleText?: string };
   longDescription: string;
   faqs: Array<{ question: string; answer: string }>;
 }
@@ -1159,6 +1160,15 @@ Use this lighter setting for short horror titles, gamer names and seasonal capti
 
   {
     styleId: 'hearts-text',
+    metaTitle: 'Heart Text Generator - Copy & Paste Hearts | Fontoza',
+    metaDescription: 'Frame names and short phrases with copyable heart symbols. Preview romantic, friendship and Valentine text, then copy it instantly.',
+    heading: 'Heart Text Generator',
+    intro: 'Frame your original words with heart symbols for romantic names, friendship messages, Valentine captions, and affectionate profile text.',
+    examples: [
+      { label: 'Couple names', text: 'Ava and Sam', useCase: 'Frame a short name pairing for an anniversary caption.' },
+      { label: 'Friendship note', text: 'Best Friends', useCase: 'Create a warm shared bio or message label.' },
+      { label: 'Valentine line', text: 'Always You', useCase: 'Style a compact affectionate phrase without changing the letters.' },
+    ],
     longDescription: `Hearts text wraps your input with heart symbols (♥ text ♥) on both sides. Simple but effective — the heart symbols frame the text and create an immediately warm, romantic, or cute visual impression. Popular for love-related posts, Valentine's content, cute aesthetic accounts, and any content where the emotional register is affectionate.`,
     faqs: [
       { question: 'What symbols are used?', answer: 'This style uses ♥ (U+2665, Black Heart Suit) on both sides of the text.' },
@@ -1168,6 +1178,15 @@ Use this lighter setting for short horror titles, gamer names and seasonal capti
 
   {
     styleId: 'stars-text',
+    metaTitle: 'Star Text Generator - Copy & Paste Stars | Fontoza',
+    metaDescription: 'Frame names, announcements and featured text with copyable star symbols. Preview the result and copy it for supported apps.',
+    heading: 'Star Text Generator',
+    intro: 'Place solid star symbols around a name or short phrase for featured labels, announcements, performer names, and profile text.',
+    examples: [
+      { label: 'Featured name', text: 'Maya Creates', useCase: 'Highlight a creator or performer display name.' },
+      { label: 'Announcement', text: 'New Release', useCase: 'Frame a short launch or milestone message.' },
+      { label: 'Achievement', text: 'Top Player', useCase: 'Give a compact gaming or community label extra emphasis.' },
+    ],
     longDescription: `Stars text frames your content with star symbols (★ text ★). The star border creates a glamorous, attention-grabbing impression that works well for announcements, featured content, and accounts in entertainment, beauty, and performance niches. The black star (★, U+2605) is solid and bold — distinct from outline or five-pointed star variations.`,
     faqs: [
       { question: 'What star symbol is used?', answer: 'This style uses ★ (U+2605, Black Star) on both sides of the text — a solid, filled five-pointed star.' },
@@ -1177,14 +1196,32 @@ Use this lighter setting for short horror titles, gamer names and seasonal capti
 
   {
     styleId: 'sparkles-text',
+    metaTitle: 'Sparkles Text Generator - Copy & Paste | Fontoza',
+    metaDescription: 'Add sparkle emoji around names, launch captions and celebration text. Preview your exact phrase and copy it into supported apps.',
+    heading: 'Sparkles Text Generator',
+    intro: 'Frame a short phrase with sparkle emoji for launches, milestones, beauty labels, celebratory captions, and aesthetic profile text.',
+    examples: [
+      { label: 'Launch caption', text: 'New Era', useCase: 'Add a clear celebratory frame to an announcement.' },
+      { label: 'Beauty label', text: 'Soft Glow', useCase: 'Style a short beauty or lifestyle profile phrase.' },
+      { label: 'Milestone', text: 'We Did It', useCase: 'Celebrate a compact achievement or update.' },
+    ],
     longDescription: `Sparkles text wraps your content with ✨ emoji on both sides. The sparkles emoji is one of the most universally recognizable positive signals in social media text. It adds a magical, celebratory quality to any text it surrounds. Widely used on TikTok and Instagram for announcing new content, celebrating milestones, and creating a positive, energetic bio atmosphere.`,
     faqs: [
-      { question: 'Does the sparkles emoji render on all platforms?', answer: 'Yes — ✨ (U+2728) is a widely supported emoji that renders on all modern devices and social media platforms.' },
+      { question: 'Does the sparkles emoji render on all platforms?', answer: 'The sparkle character is widely supported, but its color, size, and alignment can vary by device, font, app, and field. Preview the pasted result before publishing.' },
     ],
   },
 
   {
     styleId: 'flowers-text',
+    metaTitle: 'Flower Text Generator - Copy & Paste Flowers | Fontoza',
+    metaDescription: 'Frame ordinary text with copyable flower symbols for names, garden captions and gentle profile labels. Preview and copy instantly.',
+    heading: 'Flower Text Generator',
+    intro: 'Keep your original letters readable while adding a flower-symbol frame for names, garden captions, craft labels, and gentle profile text.',
+    examples: [
+      { label: 'Garden caption', text: 'Growing Gently', useCase: 'Frame a short plant or nature-themed caption.' },
+      { label: 'Floral name', text: 'Daisy Bloom', useCase: 'Create a soft display name without changing its letters.' },
+      { label: 'Craft label', text: 'Made with Care', useCase: 'Add a floral border to a compact handmade-product line.' },
+    ],
     longDescription: `Flowers text surrounds your content with ✿ symbols (U+273F, Black Florette). The floral border creates an elegant, nature-inspired visual frame. The black florette character is more delicate than emoji flowers, but its glyph appearance and support can vary by font, device, app, and assistive technology.`,
     faqs: [
       { question: 'What flower symbol is used?', answer: 'This style uses ✿ (U+273F, Black Florette) on both sides — a stylized decorative flower from the Dingbats Unicode block.' },
@@ -1217,10 +1254,19 @@ Use crown text when the symbol itself carries the meaning: queen or king themes,
 
   {
     styleId: 'wavy-text',
+    metaTitle: 'Wavy Text Generator - Copy & Paste | Fontoza',
+    metaDescription: 'Add a copyable wave mark above each visible character. Preview dreamy names, music labels and water-themed captions, then copy free.',
+    heading: 'Wavy Text Generator',
+    intro: 'Add a combining tilde above each visible character for dreamy names, music labels, water-themed captions, and playful display text.',
+    examples: [
+      { label: 'Ocean caption', text: 'Blue Horizon', useCase: 'Create a wave-like line for beach or water content.' },
+      { label: 'Music label', text: 'Dream Sound', useCase: 'Style a short playlist or music-profile heading.' },
+      { label: 'Display name', text: 'Luna Waves', useCase: 'Give a compact profile name a flowing effect.' },
+    ],
     longDescription: `Wavy text adds Unicode combining tilde above (U+0303, Combining Tilde) after each character, placing a small wavy diacritic over every letter. The effect resembles the tilde accent but repeated continuously, creating a flowing, wave-like visual quality. Gives text a musical, fluid, or dreamy feeling — used in aesthetic posts and musical content.`,
     faqs: [
       { question: 'How is wavy text created?', answer: 'The combining tilde above (U+0303) is placed after each character, creating a small tilde diacritic over every letter — a wave-like visual effect.' },
-      { question: 'Does wavy text work in Instagram?', answer: 'Yes — combining diacritics render in Instagram bios and captions.' },
+      { question: 'Does wavy text work in Instagram?', answer: 'Many Instagram fields preserve combining diacritics, but rendering can vary by app version, device, and font. Test a short phrase in the intended field before saving it.' },
     ],
   },
 
@@ -1322,20 +1368,20 @@ Because script letters and combining marks are rendered by the receiving font, t
 
   {
     styleId: 'gothic-bold-underline',
-    metaTitle: 'Gothic Underline Generator - Copy & Paste | Fontoza',
-    metaDescription: 'Generate underlined Gothic Fraktur Unicode text for dark names, fantasy roles, metal titles, and Discord profiles. Preview, copy, and paste free.',
-    heading: 'Gothic Underline Text Generator',
-    intro: 'Turn a short phrase into Gothic Fraktur letters with a persistent Unicode underline for dark fantasy names, roles, titles, and bios.',
+    metaTitle: 'Bold Gothic Underline Generator | Fontoza',
+    metaDescription: 'Generate bold underlined Gothic Fraktur Unicode text for dark names, fantasy roles, metal titles, and Discord profiles. Preview and copy free.',
+    heading: 'Bold Gothic Underline Text Generator',
+    intro: 'Turn a short phrase into Bold Fraktur letters with a persistent Unicode underline for dark fantasy names, roles, titles, and bios.',
     examples: [
       { label: 'Dark display name', text: 'Night Raven', useCase: 'A dramatic underlined name for a Gothic or fantasy profile.' },
       { label: 'Server role', text: 'Guild Master', useCase: 'A medieval-style Discord role or channel label.' },
       { label: 'Music title', text: 'Midnight Ritual', useCase: 'An atmospheric title for a metal, tattoo, or dark-art post.' },
     ],
-    longDescription: `Gothic underline maps supported letters to Unicode Mathematical Fraktur and adds U+0332 Combining Low Line beneath each non-space character. The page name uses the common search term “Gothic underline”; the generated alphabet is specifically Fraktur-style Unicode rather than a downloadable blackletter typeface.
+    longDescription: `Bold Gothic underline maps supported letters to Unicode Mathematical Bold Fraktur and adds U+0332 Combining Low Line beneath each non-space character. The generated alphabet is bold Fraktur-style Unicode rather than a downloadable blackletter typeface.
 
 This combination fits short dark-fantasy names, gaming roles, metal captions, and historical or tattoo-inspired labels. Some Fraktur letters use special Unicode code points, and the underline is positioned by the receiving font, so test the final result in the exact app. Avoid using it for essential instructions or long passages because ornate characters and combining marks can reduce readability.`,
     faqs: [
-      { question: 'Is Gothic underline the same as a blackletter font?', answer: 'It has a related Fraktur appearance, but it is a set of Unicode characters plus an underline mark, not a font file installed on the viewer’s device.' },
+      { question: 'Is bold Gothic underline the same as a blackletter font?', answer: 'It has a related Bold Fraktur appearance, but it is a set of Unicode characters plus an underline mark, not a font file installed on the viewer’s device.' },
       { question: 'What is Gothic underline good for?', answer: 'It works best for short medieval, dark-fantasy, metal, gaming, or historical labels where the ornate style is part of the message.' },
       { question: 'Why is the underline not perfectly continuous?', answer: 'The line is a combining Unicode mark applied character by character. Font metrics and app rendering determine whether neighboring segments join evenly.' },
       { question: 'Does it work in Discord?', answer: 'Discord generally accepts these Unicode characters in messages and many naming fields, but individual server rules and field limits still apply.' },
@@ -1370,6 +1416,11 @@ The style works best for short names, night-photo captions, astronomy communitie
     metaDescription: 'Write any flower, name or phrase in copyable cursive Unicode framed by floral symbols. Preview the result, then copy and paste it instantly.',
     heading: 'Flower in Cursive Text Generator',
     intro: 'Write a flower, name, or short phrase in Mathematical Script Unicode and frame it with floral symbols for soft profile text, captions, and signatures.',
+    quickAnswer: {
+      heading: 'How do you write flower in cursive?',
+      text: 'Type the word flower in the generator. Fontoza converts the supported letters to Mathematical Script Unicode and frames the result with flower symbols.',
+      exampleText: 'flower',
+    },
     examples: [
       { label: 'Floral name', text: 'Daisy Bloom', useCase: 'A soft cursive display name with a simple flower frame.' },
       { label: 'Wedding phrase', text: 'Mia and Leo', useCase: 'A decorative short name pairing for a wedding caption.' },
@@ -1482,9 +1533,9 @@ Sparkle emoji and script glyphs can change shape or spacing across apps and devi
 
   {
     styleId: 'bold-cursive-rose',
-    metaTitle: 'Rose in Cursive Generator - Bold Script | Fontoza',
+    metaTitle: 'Bold Cursive Rose Generator - Copy & Paste | Fontoza',
     metaDescription: 'Write names and phrases in bold cursive Unicode framed by rose emoji. Preview romantic names and floral captions, then copy and paste free.',
-    heading: 'Rose in Cursive Text Generator',
+    heading: 'Bold Cursive Rose Text Generator',
     intro: 'Create bold Mathematical Script text framed by rose emoji for romantic names, floral captions, wedding phrases and profile text.',
     examples: [
       { label: 'Romantic name', text: 'Rose and Leo', useCase: 'Frame a name pairing for an anniversary or couple profile.' },
@@ -1616,31 +1667,24 @@ Use it for creator names, beauty or fashion labels, launch captions, milestone p
   },
 
   {
-    styleId: 'double-struck-bold',
-    longDescription: `Double-Struck Underline combines blackboard bold characters with the combining underline. Mathematically-minded creators use this for content that needs to feel like annotated proof — the double-stroke characters with underline look like something important has been highlighted in a math textbook.`,
+    styleId: 'double-struck-underline',
+    metaTitle: 'Double-Struck Underline Generator | Fontoza',
+    metaDescription: 'Create blackboard bold Unicode letters with a copyable underline. Preview mathematical labels, set names and short technical phrases, then copy free.',
+    heading: 'Double-Struck Underline Text Generator',
+    intro: 'Combine copyable double-struck Unicode letters with a low underline for mathematical labels, set names, and short technical display text.',
+    examples: [
+      { label: 'Set label', text: 'Real Numbers', useCase: 'Emphasize a short mathematical set or topic heading.' },
+      { label: 'Study note', text: 'Key Result', useCase: 'Create a compact blackboard-style annotation.' },
+      { label: 'Technical profile', text: 'Math Lab', useCase: 'Style a short academic or technical display label.' },
+    ],
+    longDescription: `Double-Struck Underline first maps supported Latin letters and digits to Mathematical Double-Struck Unicode, then adds U+0332 Combining Low Line beneath each non-space character. The route and heading now describe the actual output: Unicode does not provide a separate bold weight for the double-struck alphabet.
+
+Use this style for short mathematical labels, study notes, set names, or technical profile text. It remains copyable text rather than an image, but the underline is positioned by the receiving font and may show small gaps. Keep equations, instructions, and other essential information in ordinary text when clarity or accessibility matters.`,
     faqs: [
       { question: 'What does double-struck underline look like?', answer: 'Each character has the double-stroke appearance of blackboard bold letters, plus an underline diacritic beneath it.' },
-    ],
-  },
-
-  {
-    styleId: 'small-caps-bold',
-    metaTitle: 'Bold Small Caps Generator - Copy & Paste Text | Fontoza',
-    metaDescription: 'Create compact bold-style small capital text for names, labels and bios. Preview the available Unicode small caps and copy the result instantly.',
-    heading: 'Bold Small Caps Text Generator',
-    intro: 'Create compact small-cap Unicode text for authoritative names and labels, with honest previewing of the characters Unicode actually supports.',
-    examples: [
-      { label: 'Profile title', text: 'TEAM CAPTAIN', useCase: 'Create a compact authority-style label for a profile.' },
-      { label: 'Brand line', text: 'NORTH STUDIO', useCase: 'Give a short brand or channel name an editorial feel.' },
-      { label: 'Section heading', text: 'LATEST POSTS', useCase: 'Separate a short bio or caption section from ordinary text.' },
-    ],
-    longDescription: `Unicode does not provide a complete bold small-caps alphabet. This generator uses the available phonetic small-cap characters and uppercase handling to create the closest copyable text equivalent without falsely claiming that a separate bold weight exists. The result is real Unicode text, not a custom typeface or image.
-
-Use it for short role labels, brand names and profile headings where compact capitals communicate structure. Some letters have no true small-cap counterpart and may use the nearest readable form, while glyph weight depends on the receiving app's font. For genuine typographic bold small caps on a website or in a design, use a font that supplies that feature. For copy-and-paste social text, preview this output in the exact field before saving it.`,
-    faqs: [
-      { question: 'Is small caps bold actually bolder than small caps?', answer: 'The Unicode small caps characters do not have bold variants, so both styles use the same characters. The distinction is semantic rather than visual.' },
-      { question: 'Why do some letters look different?', answer: 'Small caps are assembled from Unicode phonetic characters rather than one complete alphabet, so the shapes and weight can vary by letter and device.' },
-      { question: 'When should I use this style?', answer: 'It is best for short names, labels and headings. Use ordinary text for important instructions, URLs and searchable profile information.' },
+      { question: 'Is double-struck underline the same as bold double-struck?', answer: 'No separate bold double-struck Unicode alphabet exists. This generator uses the standard double-struck characters and adds a combining underline.' },
+      { question: 'Why can the underline have gaps?', answer: 'The receiving app positions one combining underline per character. Font metrics determine whether those short line segments join evenly.' },
+      { question: 'Can I use it for equations?', answer: 'You can copy short labels, but a dedicated equation editor is more reliable for formal mathematical notation and accessibility.' },
     ],
   },
 
@@ -1733,14 +1777,6 @@ This combination suits short display names, dark romantic captions, fantasy role
   },
 
   {
-    styleId: 'circled-bold',
-    longDescription: `Circled Bold is the standard Circled text style (Ⓐ–Ⓩ, ⓐ–ⓩ) presented in the context of the bold category. The circled characters are already visually prominent due to their enclosing rings. This entry groups them with bold variants for users browsing by weight category.`,
-    faqs: [
-      { question: 'Are circled characters actually bold?', answer: 'Circled characters have regular-weight letterforms inside the circle. The "bold" impression comes from the ring, not stroke weight. For filled circles with more visual weight, see Negative Circled.' },
-    ],
-  },
-
-  {
     styleId: 'vaporwave-cursive',
     longDescription: `Vaporwave Cursive combines Mathematical Script (cursive) characters with fullwidth inter-character spacing. The result is flowing script letters spaced out in the vaporwave aesthetic — dreamy, romantic, and retrowave. An unusual combination that works well for lifestyle, aesthetic, and creative accounts that want both the elegance of script and the spacious quality of vaporwave.`,
     faqs: [
@@ -1781,44 +1817,27 @@ This combination suits short display names, dark romantic captions, fantasy role
   },
 
   {
-    styleId: 'upside-down-bold',
-    longDescription: `Upside Down Bold applies the upside-down character mapping to standard Latin text, resulting in flipped characters. Note that the upside-down maps use specific Unicode lookalike characters rather than Mathematical Bold characters — the "bold" qualifier here refers to visual weight impression rather than the Mathematical Bold block. The result is flipped text with similar visual presence to bold upside-down text.`,
+    styleId: 'sans-italic-crown',
+    metaTitle: 'Sans Italic Crown Text Generator | Fontoza',
+    metaDescription: 'Create clean sans-serif italic Unicode framed by crown-like queen symbols. Preview royal names, gaming roles and profile text, then copy free.',
+    heading: 'Sans-Serif Italic Crown Text Generator',
+    intro: 'Combine clean Mathematical Sans-Serif Italic letters with crown-like queen symbols for royal names, gaming roles, birthday captions, and profile text.',
+    examples: [
+      { label: 'Royal display name', text: 'Queen Maya', useCase: 'Create a clean slanted name framed by crown-like symbols.' },
+      { label: 'Gaming role', text: 'Guild Royalty', useCase: 'Style a short server, clan, or role label.' },
+      { label: 'Birthday caption', text: 'Birthday Queen', useCase: 'Frame a compact celebratory phrase while keeping the letters readable.' },
+    ],
+    longDescription: `Sans-Serif Italic Crown converts supported Latin letters to the Unicode Mathematical Sans-Serif Italic alphabet, then places the U+265B Black Chess Queen symbol at both ends. The symbol is technically a chess piece rather than a color crown emoji, but its ornate top is commonly used as a copyable crown-like frame. This makes the page different from Crown Text, which keeps the original letters unchanged, and Cursive Crown, which uses flowing Mathematical Script.
+
+The combination is best for short display names, gaming roles, birthday captions, beauty labels, and profile headings. Unicode Mathematical Sans-Serif Italic does not include a matching digit set, so numbers and most punctuation remain in their ordinary forms. The exact letter and crown shapes depend on the font used by the receiving app, and some username fields restrict decorative Unicode. Preview the final phrase in its destination and keep essential account details, dates, and instructions in ordinary text for accessibility and search.`,
     faqs: [
-      { question: 'Is upside down bold truly bold?', answer: 'The upside-down character map uses specific Unicode lookalike characters. True Mathematical Bold upside-down characters do not exist in Unicode. The style achieves a visually prominent flipped effect.' },
+      { question: 'What does Sans Italic Crown generate?', answer: 'It maps supported letters to Mathematical Sans-Serif Italic Unicode and frames the complete phrase with U+265B Black Chess Queen symbols.' },
+      { question: 'How is it different from Crown Text?', answer: 'Crown Text leaves the original letters unchanged. Sans Italic Crown also converts supported letters to a clean slanted sans-serif Unicode alphabet.' },
+      { question: 'Why do numbers stay normal?', answer: 'Unicode does not provide Mathematical Sans-Serif Italic digits, so numbers and most punctuation pass through unchanged.' },
+      { question: 'Can I use it in a username?', answer: 'Only if that field accepts Mathematical Sans-Serif Italic characters and the queen symbol. Display names and bios are generally more permissive than @handles.' },
     ],
   },
 
-  {
-    styleId: 'fullwidth-bold',
-    longDescription: `Fullwidth Bold is the standard Fullwidth text style presented in the bold weight category context. Fullwidth characters are naturally wide due to their double-width design. This listing groups the fullwidth style with bold variants for users browsing by weight, acknowledging that the visual prominence of fullwidth text achieves a bold-like impact through width rather than stroke weight.`,
-    faqs: [
-      { question: 'How is fullwidth bold different from regular fullwidth?', answer: 'Both use the same Unicode fullwidth characters. Fullwidth Bold is the same transformation grouped thematically with bold styles. The characters themselves do not have separate bold variants.' },
-    ],
-  },
-
-  {
-    styleId: 'superscript-italic',
-    longDescription: `Superscript Italic maps text to Unicode superscript characters. The superscript characters used (from the Spacing Modifier Letters and related blocks) have inherent slant in some letterforms, creating an italic-like quality in certain characters. This style groups superscript with italic variants for thematic browsing. Uses the same character map as the standard Superscript style.`,
-    faqs: [
-      { question: 'Is superscript italic different from regular superscript?', answer: 'Both use the same Unicode superscript characters. This entry is grouped with italic styles for thematic browsing.' },
-    ],
-  },
-
-  {
-    styleId: 'parenthesized-bold',
-    longDescription: `Parenthesized Bold uses the standard Parenthesized text characters (⒜–⒵, ⑴–⑼) in the context of the geometric bold category. The parenthesized characters are visually heavy due to their enclosing brackets. This listing helps users browsing for bold geometric styles discover the parenthesized text option. Same transformation as the core Parenthesized style.`,
-    faqs: [
-      { question: 'Is parenthesized bold different from parenthesized?', answer: 'Both use the same Unicode parenthesized alphanumeric characters. This entry is grouped with geometric bold styles for category browsing.' },
-    ],
-  },
-
-  {
-    styleId: 'monospace-bold',
-    longDescription: `Monospace Bold uses the Mathematical Monospace character block. While the standard monospace characters are regular-weight, they are visually prominent due to their fixed-width design. This listing groups monospace with bold styles for users who are looking for heavy, structured text. Same transformation as the core Monospace style — the perceived "boldness" comes from the typewriter-style uniformity rather than stroke weight.`,
-    faqs: [
-      { question: 'Does monospace bold have heavier strokes than monospace?', answer: 'No — the Mathematical Monospace block has only one weight. The bold impression comes from the fixed-width uniformity. There is no Mathematical Monospace Bold block in Unicode.' },
-    ],
-  },
 ];
 
 // Convenience lookup
