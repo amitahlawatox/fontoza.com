@@ -1,0 +1,110 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/layout/Header.astro';
+import Footer from '../../components/layout/Footer.astro';
+import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
+import RemoveFancyText from '../../components/tools/RemoveFancyText';
+import { generateToolMeta } from '../../lib/seo/meta';
+import { webPageSchema } from '../../lib/seo/schema';
+
+const meta = generateToolMeta({
+  id: 'remove-fancy-text',
+  name: 'Remove Fancy Text',
+  description: 'Convert styled Unicode text back to readable plain text in your browser.',
+});
+
+const schema = webPageSchema({
+  name: 'Remove Fancy Text - Plain Text Converter',
+  description: meta.description,
+  url: meta.canonical,
+});
+---
+
+<Layout
+  title={meta.title}
+  description={meta.description}
+  canonical={meta.canonical}
+  ogImage={meta.ogImage}
+  schema={schema}
+>
+  <Header />
+  <main id="main-content" class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Tools', href: '/tools/' }, { label: 'Remove Fancy Text' }]} />
+
+    <header class="mb-8 max-w-3xl">
+      <p class="mb-2 text-sm font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">Private browser tool</p>
+      <h1 class="text-3xl font-black tracking-tight text-[var(--color-text)] sm:text-4xl">Remove Fancy Text and Convert It to Plain Text</h1>
+      <p class="mt-4 text-base leading-relaxed text-[var(--color-text-muted)] sm:text-lg">
+        Paste styled Unicode text, underlined words, strike marks, or unusual spacing. The converter produces a readable plain-text version without sending your text to a server.
+      </p>
+    </header>
+
+    <RemoveFancyText client:load />
+
+    <section class="mt-14 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+      <div class="space-y-8">
+        <div>
+          <h2 class="text-2xl font-bold text-[var(--color-text)]">What the converter changes</h2>
+          <p class="mt-3 leading-relaxed text-[var(--color-text-muted)]">
+            Many so-called online fonts are ordinary letters replaced with Unicode characters from mathematical, enclosed, fullwidth, superscript, or other alphabets. This tool maps Fontoza's supported styled alphabets back to their closest readable letters and applies Unicode compatibility normalization. It can also remove combining marks used for underlines, strikethrough, and stacked Zalgo-style accents.
+          </p>
+          <p class="mt-3 leading-relaxed text-[var(--color-text-muted)]">
+            The symbol-removal option is deliberately off by default. Symbols and emoji may be meaningful, so the safer behaviour is to preserve them until you choose otherwise. The spacing option converts unusual space characters to regular spaces while keeping paragraph breaks.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-[var(--color-text)]">When plain text is useful</h2>
+          <ul class="mt-3 space-y-3 text-[var(--color-text-muted)]">
+            <li><strong class="text-[var(--color-text)]">Accessibility:</strong> plain letters are generally easier for screen readers and search tools to interpret than decorative lookalikes.</li>
+            <li><strong class="text-[var(--color-text)]">Editing:</strong> cleaning copied profile text can make spelling, search, sorting, and character counting more predictable.</li>
+            <li><strong class="text-[var(--color-text)]">Compatibility:</strong> some forms and older apps reject or misrender mathematical and combining Unicode characters.</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="h-fit rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+        <h2 class="text-xl font-bold text-[var(--color-text)]">Important limitations</h2>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
+          Unicode contains thousands of scripts and symbols. A character may be a real letter in another language rather than decorative text, so no automatic cleaner can safely guess every intention. Review the result before publishing it, especially for names, multilingual text, mathematics, or code.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
+          If a character has no reliable plain equivalent, the converter keeps it. It does not translate languages, correct spelling, or recover letter case that a one-case alphabet has already lost.
+        </p>
+      </aside>
+    </section>
+
+    <section class="mt-14">
+      <h2 class="text-2xl font-bold text-[var(--color-text)]">Questions about removing fancy text</h2>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <article class="rounded-2xl border border-[var(--color-border)] p-5">
+          <h3 class="font-bold text-[var(--color-text)]">Is my pasted text stored?</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">No. Conversion runs in your browser tab. The text field is not submitted to Fontoza.</p>
+        </article>
+        <article class="rounded-2xl border border-[var(--color-border)] p-5">
+          <h3 class="font-bold text-[var(--color-text)]">Will this remove every emoji?</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">Only if you turn on “Remove symbols and emoji.” Even then, review the result because Unicode categories are broad.</p>
+        </article>
+        <article class="rounded-2xl border border-[var(--color-border)] p-5">
+          <h3 class="font-bold text-[var(--color-text)]">Can I undo the conversion?</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">The input remains visible while the page is open, but copied plain text does not retain a record of its original style.</p>
+        </article>
+        <article class="rounded-2xl border border-[var(--color-border)] p-5">
+          <h3 class="font-bold text-[var(--color-text)]">Does it remove hidden spacing?</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">It normalizes common unusual spaces. For specific zero-width characters, use the inspector linked below.</p>
+        </article>
+      </div>
+    </section>
+
+    <nav class="mt-14 rounded-2xl bg-gradient-to-r from-indigo-500/10 to-purple-500/10 p-6" aria-label="Related tools">
+      <h2 class="text-xl font-bold text-[var(--color-text)]">Continue working with your text</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/tools/invisible-character/" class="min-h-11 rounded-xl bg-[var(--color-bg)] px-4 py-3 text-sm font-semibold text-indigo-600 shadow-sm dark:text-indigo-300">Inspect invisible characters</a>
+        <a href="/tools/text-case-converter/" class="min-h-11 rounded-xl bg-[var(--color-bg)] px-4 py-3 text-sm font-semibold text-indigo-600 shadow-sm dark:text-indigo-300">Change letter case</a>
+        <a href="/tools/character-counter/" class="min-h-11 rounded-xl bg-[var(--color-bg)] px-4 py-3 text-sm font-semibold text-indigo-600 shadow-sm dark:text-indigo-300">Count characters</a>
+        <a href="/" class="min-h-11 rounded-xl bg-[var(--color-bg)] px-4 py-3 text-sm font-semibold text-indigo-600 shadow-sm dark:text-indigo-300">Create fancy text</a>
+      </div>
+    </nav>
+  </main>
+  <Footer />
+</Layout>

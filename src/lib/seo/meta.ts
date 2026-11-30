@@ -221,6 +221,16 @@ const CATEGORY_META_OVERRIDES: Record<string, { title: string; description: stri
 
 // Tool pages (utility pages beyond styles/categories/platforms)
 const TOOL_META: Record<string, { title: string; description: string }> = {
+  'remove-fancy-text': {
+    title: 'Remove Fancy Text - Convert to Plain Text | Fontoza',
+    description:
+      'Convert fancy Unicode letters to readable plain text. Remove underlines, strike marks, symbols, and unusual spacing locally in your browser.',
+  },
+  'invisible-character': {
+    title: 'Invisible Character Copy & Inspector | Fontoza',
+    description:
+      'Copy six clearly labelled invisible Unicode characters, learn how each differs, and inspect pasted text. Private, browser-based tool.',
+  },
   'unicode-text-cleaner': {
     title: 'Unicode Text Cleaner — Remove Fancy Characters | Fontoza',
     description:
