@@ -3,8 +3,27 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/layout/Header.astro';
 import Footer from '../../components/layout/Footer.astro';
 import { siteUrl } from '../../lib/site';
+import { webPageSchema } from '../../lib/seo/schema';
 
 const tools = [
+  {
+    id: 'remove-fancy-text',
+    name: 'Remove Fancy Text',
+    description: 'Convert styled Unicode, underlines, strike marks, and unusual spacing back to readable plain text.',
+    icon: 'Aa',
+    color: 'from-indigo-500 to-violet-500',
+    badge: 'Text cleanup',
+    href: '/tools/remove-fancy-text/',
+  },
+  {
+    id: 'invisible-character',
+    name: 'Invisible Character',
+    description: 'Copy clearly labelled invisible Unicode characters and inspect pasted text without uploading it.',
+    icon: 'U+',
+    color: 'from-slate-500 to-indigo-500',
+    badge: 'Unicode',
+    href: '/tools/invisible-character/',
+  },
   {
     id: 'word-counter',
     name: 'Word Counter',
@@ -69,13 +88,20 @@ const tools = [
     href: '/tools/lorem-ipsum-generator/',
   },
 ];
+
+const schema = webPageSchema({
+  name: 'Free Online Text Tools',
+  description: 'Private browser-based text tools from Fontoza for Unicode cleanup, inspection, counting, and conversion.',
+  url: siteUrl('/tools/'),
+});
 ---
 
 <Layout
   title="Free Online Text Tools | Fontoza"
-  description="Free browser-based tools from Fontoza: Word Counter, Character Counter, Text Case Converter, Password Generator, Bio Generator, Hashtag Generator, and Lorem Ipsum. No sign-up required."
+  description="Free browser-based text tools from Fontoza, including plain-text cleanup, invisible character inspection, counters, case conversion, and more."
   canonical={siteUrl('/tools/')}
   ogImage={siteUrl('/og-image.png')}
+  schema={schema}
 >
   <Header />
 
