@@ -1,0 +1,117 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/layout/Header.astro';
+import Footer from '../../components/layout/Footer.astro';
+import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
+import { siteUrl } from '../../lib/site';
+import { transform } from '../../lib/unicode/transform';
+import { SANS_SERIF_MAP } from '../../lib/unicode/maps/sans-serif';
+import { SANS_BOLD_MAP } from '../../lib/unicode/maps/sans-bold';
+import { SANS_ITALIC_MAP } from '../../lib/unicode/maps/sans-italic';
+import { SANS_BOLD_ITALIC_MAP } from '../../lib/unicode/maps/sans-bold-italic';
+
+const name = 'Mathematical Fonts: A Unicode Sans-Serif Guide';
+const title = 'Mathematical Fonts: Unicode Sans-Serif Guide | Fontoza';
+const description = 'Compare four mathematical sans-serif Unicode styles with real examples. See which letters and digits Fontoza converts and choose the right tool.';
+const canonical = siteUrl('/guides/mathematical-fonts/');
+const ogImage = siteUrl('/og-image.png');
+const site = { '@type': 'Organization', name: 'Fontoza', url: siteUrl('/') };
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: name,
+  description,
+  url: canonical,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+  author: site,
+  publisher: site,
+};
+
+const plain = 'Ax 12 + β';
+const styles = [
+  { label: 'Sans-serif', href: '/fonts/sans-serif-font/', map: SANS_SERIF_MAP, detail: 'Upright, with regular weight.' },
+  { label: 'Sans-serif bold', href: '/fonts/sans-bold/', map: SANS_BOLD_MAP, detail: 'Upright and heavier.' },
+  { label: 'Sans-serif italic', href: '/fonts/sans-italic/', map: SANS_ITALIC_MAP, detail: 'Slanted, without bold weight.' },
+  { label: 'Sans-serif bold italic', href: '/fonts/sans-bold-italic/', map: SANS_BOLD_ITALIC_MAP, detail: 'Both heavy and slanted.' },
+].map(({ map, ...style }) => ({
+  ...style,
+  example: transform(plain, map),
+  codePoint: `U+${map.A.codePointAt(0)!.toString(16).toUpperCase()}`,
+  stylesDigits: [...'0123456789'].every((digit) => digit in map && map[digit] !== digit),
+}));
+
+const linkClass = 'font-semibold text-indigo-700 underline underline-offset-4 dark:text-indigo-300';
+---
+
+<Layout {title} {description} {canonical} {ogImage} {schema}>
+  <Header />
+  <main id="main-content" class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Font Styles', href: '/fonts/' }, { label: 'Mathematical Fonts' }]} />
+    <article class="space-y-10 leading-relaxed text-[var(--color-text-muted)]">
+      <header class="max-w-3xl">
+        <p class="mb-2 text-sm font-bold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">Unicode guide</p>
+        <h1 class="text-3xl font-black leading-tight text-[var(--color-text)] sm:text-4xl">{name}</h1>
+        <p class="mt-4 text-lg">
+          Mathematical sans-serif letters are Unicode characters, not a font you install. Use the examples below to tell regular, bold, italic and bold italic apart, and see why the digits sometimes stay unchanged.
+        </p>
+      </header>
+
+      <section aria-labelledby="compare-sans">
+        <h2 id="compare-sans" class="text-2xl font-bold text-[var(--color-text)]">Compare the four Sans styles</h2>
+        <p class="mt-3 max-w-3xl">
+          Each example starts with <code class="font-mono text-[var(--color-text)]">{plain}</code>. The code point identifies the displayed version of uppercase A, even if your device renders two styles similarly.
+        </p>
+        <ul class="mt-5 grid gap-4 sm:grid-cols-2">
+          {styles.map((style) => (
+            <li class="min-w-0 space-y-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-5">
+              <h3 class="text-lg font-bold text-[var(--color-text)]">{style.label}</h3>
+              <p>{style.detail}</p>
+              <p class="break-words text-2xl text-[var(--color-text)]">
+                <span aria-hidden="true">{style.example}</span>
+                <span class="sr-only">Visual example of Ax 12 plus beta in {style.label}.</span>
+              </p>
+              <p class="text-sm">Uppercase A: <code class="text-[var(--color-text)]">{style.codePoint}</code>. {style.stylesDigits ? 'Digits 0–9 also change.' : 'Digits 0–9 stay plain.'}</p>
+              <a class:list={['inline-flex min-h-11 items-center', linkClass]} href={style.href}>Open {style.label} generator</a>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-4 max-w-3xl">
+          These four Fontoza tools change English A–Z and a–z. None changes the plus sign or β in the examples. The Unicode repertoire is broader than the letter map implemented by these tools.
+        </p>
+      </section>
+
+      <section class="max-w-3xl space-y-3">
+        <h2 class="text-2xl font-bold text-[var(--color-text)]">A different character, not a different font</h2>
+        <p>
+          In a word processor, changing the font or pressing Bold keeps an ordinary A underneath. By contrast, replacing it with the mathematical sans-serif bold A changes the character itself, from <code>U+0041</code> to <code>{styles[1].codePoint}</code>. That is why the replacement can still look bold after copying into a plain-text field. The result depends on the fonts available in the destination.
+        </p>
+        <p>
+          Unicode encodes these alphabets so a letter’s style can carry meaning in mathematical notation. Some familiar forms, such as the double-struck R used for the real numbers, are encoded among the <a href="https://www.unicode.org/reports/tr25/tr25-16.html" class={linkClass}>letterlike symbols described in Unicode Technical Report #25</a>. The visual styles don’t all share one complete set of letters or numbers.
+        </p>
+      </section>
+
+      <section class="max-w-3xl space-y-3">
+        <h2 class="text-2xl font-bold text-[var(--color-text)]">When to use plain text instead</h2>
+        <p>
+          The Unicode Consortium recommends ordinary formatting, not mathematical characters, for non-mathematical emphasis. For a website, use regular letters and apply the style in your editor, HTML or CSS. For equations, prefer an equation editor, MathML or LaTeX where the editor supports it; swapping letters does not create structured fractions, exponents or an accessible equation.
+        </p>
+        <p>
+          If copied text shows empty boxes, try plain text or a destination with broader font support. Keep names, instructions and other essential text in ordinary letters: screen readers and search tools may handle styled characters differently. To recover readable letters from decorative text, try <a href="/tools/remove-fancy-text/" class={linkClass}>Remove Fancy Text</a>. Don’t use it on an equation if the letter styles distinguish different mathematical objects.
+        </p>
+      </section>
+
+      <section class="max-w-3xl space-y-4">
+        <h2 class="text-2xl font-bold text-[var(--color-text)]">Common questions</h2>
+        <div>
+          <h3 class="font-bold text-[var(--color-text)]">Why don’t my numbers become italic?</h3>
+          <p>The Unicode mathematical sans-serif italic and sans-serif bold italic alphabets do not have their own digit sets. Fontoza leaves your numbers as entered in both tools.</p>
+        </div>
+        <div>
+          <h3 class="font-bold text-[var(--color-text)]">Is this the same as a mathematical font file?</h3>
+          <p>No. A font file controls what characters look like. This guide compares encoded character variants. If you’re typesetting a worksheet or paper, use the equation editor and font supported by that document.</p>
+        </div>
+      </section>
+    </article>
+  </main>
+  <Footer />
+</Layout>
