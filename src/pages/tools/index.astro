@@ -7,6 +7,24 @@ import { webPageSchema } from '../../lib/seo/schema';
 
 const tools = [
   {
+    id: 'line-break-generator',
+    name: 'Line Break Generator',
+    description: 'Clean up blank lines and preview the spacing of a caption, bio or note before copying.',
+    icon: '↵',
+    color: 'from-violet-500 to-indigo-500',
+    badge: 'Writing',
+    href: '/tools/line-break-generator/',
+  },
+  {
+    id: 'font-mixer',
+    name: 'Font Mixer',
+    description: 'Style your first line separately or alternate two Unicode styles in one copyable result.',
+    icon: 'Aa',
+    color: 'from-indigo-500 to-purple-500',
+    badge: 'Unicode',
+    href: '/tools/font-mixer/',
+  },
+  {
     id: 'remove-fancy-text',
     name: 'Remove Fancy Text',
     description: 'Convert styled Unicode, underlines, strike marks, and unusual spacing back to readable plain text.',
@@ -63,7 +81,7 @@ const tools = [
   {
     id: 'bio-generator',
     name: 'Bio Generator',
-    description: 'Create standout Instagram and TikTok bios from your keywords. AI-inspired templates for every vibe.',
+    description: 'Turn your name and topics into editable social bio templates, then copy the version you like.',
     icon: '✨',
     color: 'from-pink-500 to-rose-500',
     badge: 'Social',
@@ -121,7 +139,7 @@ const schema = webPageSchema({
           <span class="bg-gradient-to-r from-purple-500 to-pink-500 bg-clip-text text-transparent"> Online Tools</span>
         </h1>
         <p class="mt-4 mx-auto max-w-2xl text-base text-[var(--color-text-muted)] sm:text-lg animate-fade-up-delay-2">
-          Browser-based utilities that run entirely on your device. No sign-up, no data collection, always free.
+          Free browser-based utilities. No sign-up is needed, and text entered in these tools stays on your device.
         </p>
       </div>
     </section>

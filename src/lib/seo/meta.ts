@@ -262,9 +262,9 @@ const TOOL_META: Record<string, { title: string; description: string }> = {
       'Decode and clean Zalgo glitch text by stripping combining diacritics. Restore corrupted text to normal instantly. Free Zalgo decoder tool on Fontoza.',
   },
   'bio-generator': {
-    title: 'Instagram Bio Generator — Fancy Bio Ideas | Fontoza',
+    title: 'Bio Generator for Instagram and TikTok | Fontoza',
     description:
-      'Generate creative Instagram bio ideas with fancy Unicode fonts applied. Get inspiration and a ready-to-copy bio in seconds. Free Instagram bio generator.',
+      'Create eight editable bio ideas for Instagram, TikTok and other profiles. Try a sample, personalise a draft and copy it without uploading your text.',
   },
 };
 

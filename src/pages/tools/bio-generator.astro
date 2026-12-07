@@ -34,7 +34,7 @@ const schema = webPageSchema({
 
     <h1 class="mb-2 text-3xl font-bold tracking-tight text-[var(--color-text)]">Bio Generator</h1>
     <p class="mb-8 text-[var(--color-text-muted)]">
-      Enter your name and a few keywords about your niche, and get 8 ready-to-copy Instagram or TikTok bio templates. Combine with our <a href="/" class="text-indigo-500 hover:underline">fancy text generator</a> for an even more unique profile.
+      Start with your name or alias and a couple of topics. Generate eight editable templates, then make one sound like you before copying it. The tool uses built-in templates and does not upload your input.
     </p>
 
     <BioGenerator client:idle />
@@ -42,14 +42,16 @@ const schema = webPageSchema({
     <AdSlot slot="bottom" />
 
     <section class="mt-12 space-y-4 text-sm text-[var(--color-text-muted)]">
-      <h2 class="text-xl font-bold text-[var(--color-text)]">Tips for a Great Bio</h2>
-      <ul class="space-y-2 list-disc list-inside">
-        <li>Keep it under 150 characters for Instagram and 80 for TikTok.</li>
-        <li>Use your primary keyword in the first line for searchability.</li>
-        <li>Include a clear call to action (link in bio, DM for collabs, etc.).</li>
-        <li>Add emojis sparingly to break up the text and add personality.</li>
-        <li>Use fancy Unicode text from Fontoza to make your name or tagline stand out.</li>
-      </ul>
+      <h2 class="text-xl font-bold text-[var(--color-text)]">Write a bio people can understand at a glance</h2>
+      <p>Lead with what people can expect to see. “Sketchbook tours and one-minute drawing prompts” says more than “Creative soul.” Add a schedule or call to action only if it’s accurate and useful.</p>
+      <p><strong class="text-[var(--color-text)]">Instagram example:</strong> “Maya · sketchbook tours and easy drawing prompts. Start with the pinned sketchbook tour.” On Instagram, point to the pinned post or link only if it’s there.</p>
+      <p><strong class="text-[var(--color-text)]">TikTok example:</strong> “One-minute sketchbook prompts ✏️ Start with the pinned warm-up.” If the shorter version fits your profile better, keep the description and drop the extra invitation.</p>
+      <p>Preview the bio in the actual app before saving it. The counter shows Unicode code points; a destination may count certain emoji or accented characters differently. Leave out private contact details and use ordinary letters for important information.</p>
+    </section>
+    <section class="mt-8 space-y-3 text-sm text-[var(--color-text-muted)]">
+      <h2 class="text-xl font-bold text-[var(--color-text)]">Can I customise the examples?</h2>
+      <p>Yes. Load an example, edit any result directly, then copy the version you want. Remove any placeholder contact details or promises you don’t intend to keep. If you generate again, the previous drafts are replaced.</p>
+      <p>To finish your bio, use the <a href="/tools/line-break-generator/" class="text-indigo-700 underline dark:text-indigo-300">Line Break Generator</a> for spacing, the <a href="/tools/character-counter/" class="text-indigo-700 underline dark:text-indigo-300">Character Counter</a> to check length, or the <a href="/tools/font-mixer/" class="text-indigo-700 underline dark:text-indigo-300">Font Mixer</a> to style just the heading.</p>
     </section>
   </main>
   <Footer />

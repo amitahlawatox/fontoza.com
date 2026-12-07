@@ -31,25 +31,29 @@ export default function BioGenerator() {
   const [keywords, setKeywords] = useState('');
   const [platform, setPlatform] = useState('Instagram');
   const [bios, setBios] = useState<string[]>([]);
-  const [copied, setCopied] = useState<number | null>(null);
+  const [feedback, setFeedback] = useState('');
 
-  function generate() {
-    if (!name.trim()) return;
-    const kws = keywords
+  function generate(profileName = name, topics = keywords, destination = platform) {
+    if (!profileName.trim()) return;
+    const kws = topics
       .split(',')
       .map((k) => k.trim())
       .filter(Boolean)
       .slice(0, 5);
-    const generated = TEMPLATES.map((t) => t(name.trim(), kws.length ? kws : ['content', 'creator', 'lifestyle'], platform));
+    const generated = TEMPLATES.map((t) => t(profileName.trim(), kws.length ? kws : ['content', 'creator', 'lifestyle'], destination));
     setBios(generated);
+    setFeedback('Eight editable bio ideas are ready.');
   }
 
-  async function copy(text: string, idx: number) {
+  async function copy(text: string, idx: number, button: HTMLButtonElement) {
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(idx);
-      setTimeout(() => setCopied(null), 2000);
-    } catch { /* ignore */ }
+      setFeedback(`Bio idea ${idx + 1} copied.`);
+    } catch {
+      const editor = button.ownerDocument.getElementById(`bio-idea-${idx}`);
+      if (editor instanceof HTMLTextAreaElement) { editor.focus(); editor.select(); }
+      setFeedback('Automatic copy was unavailable. Select and copy the bio text manually.');
+    }
   }
 
   return (
@@ -57,11 +61,14 @@ export default function BioGenerator() {
       <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-sm font-semibold text-[var(--color-text)]">
-              Your name or brand *
+            <label htmlFor="bio-name" className="mb-1 block text-sm font-semibold text-[var(--color-text)]">
+              Name or alias (required)
             </label>
             <input
+              id="bio-name"
               type="text"
+              aria-required="true"
+              maxLength={80}
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Alex Johnson"
@@ -69,10 +76,11 @@ export default function BioGenerator() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-semibold text-[var(--color-text)]">
+            <label htmlFor="bio-platform" className="mb-1 block text-sm font-semibold text-[var(--color-text)]">
               Platform
             </label>
             <select
+              id="bio-platform"
               value={platform}
               onChange={(e) => setPlatform(e.target.value)}
               className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-2.5 text-sm text-[var(--color-text)] focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/20"
@@ -85,11 +93,13 @@ export default function BioGenerator() {
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-semibold text-[var(--color-text)]">
+          <label htmlFor="bio-topics" className="mb-1 block text-sm font-semibold text-[var(--color-text)]">
             Keywords / niche (comma-separated)
           </label>
           <input
+            id="bio-topics"
             type="text"
+            maxLength={240}
             value={keywords}
             onChange={(e) => setKeywords(e.target.value)}
             placeholder="e.g. fitness, travel, photography, food"
@@ -98,11 +108,20 @@ export default function BioGenerator() {
         </div>
 
         <button
-          onClick={generate}
+          type="button"
+          onClick={() => generate()}
           disabled={!name.trim()}
           className="w-full rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           Generate Bio Ideas
+        </button>
+        <button type="button" className="min-h-11 rounded-lg border border-[var(--color-border)] px-4 text-sm font-semibold"
+          onClick={() => {
+            setName('Maya');
+            setKeywords('sketchbooks, drawing prompts');
+            generate('Maya', 'sketchbooks, drawing prompts');
+          }}>
+          Load an example
         </button>
       </div>
 
@@ -113,19 +132,28 @@ export default function BioGenerator() {
               key={i}
               className="flex flex-col rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4"
             >
-              <pre className="flex-1 whitespace-pre-wrap text-sm leading-relaxed text-[var(--color-text)] font-sans mb-3">
-                {bio}
-              </pre>
-              <button
-                onClick={() => copy(bio, i)}
-                className="self-end rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-indigo-700"
-              >
-                {copied === i ? 'Copied!' : 'Copy'}
-              </button>
+              <label htmlFor={`bio-idea-${i}`} className="mb-2 text-sm font-semibold">Edit bio idea {i + 1}</label>
+              <textarea id={`bio-idea-${i}`} rows={4} value={bio}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  setBios((current) => current.map((item, index) => index === i ? value : item));
+                  setFeedback('');
+                }}
+                className="mb-3 w-full min-w-0 flex-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] p-3 text-base leading-relaxed text-[var(--color-text)] focus-visible:outline-2 focus-visible:outline-indigo-500"
+              />
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs text-[var(--color-text-muted)]">{[...bio].length} code points</span>
+                <button type="button" aria-label={`Copy bio idea ${i + 1}`} disabled={!bio}
+                  onClick={(event) => void copy(bio, i, event.currentTarget)}
+                  className="min-h-11 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50">
+                  Copy
+                </button>
+              </div>
             </div>
           ))}
         </div>
       )}
+      <p role="status" className="text-sm text-[var(--color-text-muted)]">{feedback}</p>
 
       {!bios.length && (
         <div className="rounded-2xl border border-dashed border-[var(--color-border)] p-8 text-center text-sm text-[var(--color-text-muted)]">
