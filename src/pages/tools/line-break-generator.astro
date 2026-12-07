@@ -1,0 +1,35 @@
+---
+import TextToolPage from '../../layouts/TextToolPage.astro';
+import LineBreakGenerator from '../../components/tools/LineBreakGenerator';
+---
+
+<TextToolPage slug="line-break-generator" name="Line Break Generator"
+  title="Line Break Generator – Clean Up Caption Spacing | Fontoza"
+  description="Clean up line breaks in captions, bios and notes. Preview your text, remove extra blank lines or retain paragraph spacing, and copy the result."
+  intro="Paste a caption, bio or note to clean up its spacing. Keep paragraph breaks, remove blank lines, or leave them untouched before copying the result."
+  related={[
+    { label: 'Edit a bio', href: '/tools/bio-generator/' },
+    { label: 'Mix fonts across lines', href: '/tools/font-mixer/' },
+    { label: 'Remove fancy text', href: '/tools/remove-fancy-text/' },
+    { label: 'Inspect invisible characters', href: '/tools/invisible-character/' },
+  ]}
+>
+  <LineBreakGenerator client:load />
+  <Fragment slot="guide">
+    <section class="space-y-3">
+      <h2 class="text-2xl font-bold text-[var(--color-text)]">Choose the right kind of spacing</h2>
+      <p><strong class="text-[var(--color-text)]">Keep one blank line between sections</strong> when a caption has a hook, details and a closing note. It reduces runs of blank lines to one and removes blank lines at the beginning and end.</p>
+      <p><strong class="text-[var(--color-text)]">Remove blank lines</strong> for a compact bio or list. This still keeps the line break between two lines of text; it does not join them into a single paragraph.</p>
+      <p><strong class="text-[var(--color-text)]">Keep all blank lines</strong> when the source spacing is intentional. Turn off trimming as well if you need to preserve indentation at the start of a line.</p>
+    </section>
+    <section class="space-y-3">
+      <h2 class="text-2xl font-bold text-[var(--color-text)]">Example: clean up an event caption</h2>
+      <p>Click <strong>Load example</strong> to open the photo-walk caption. Notice how the default setting leaves one blank line after the heading and before the closing note. Switch to <strong>Remove blank lines</strong> if you need the same information in a more compact layout.</p>
+      <p>After copying, paste into the actual composer and check its preview. Some apps discard blank lines around the edges, collapse repeated blank lines or wrap lines differently on small screens.</p>
+    </section>
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-[var(--color-text)]">Does it add invisible filler?</h2>
+      <p>No. The tool uses normal line breaks. It does not insert hidden padding, and it leaves your letters, punctuation, emoji and spaces between words alone. It cannot make a destination preserve spacing that the destination strips.</p>
+    </section>
+  </Fragment>
+</TextToolPage>

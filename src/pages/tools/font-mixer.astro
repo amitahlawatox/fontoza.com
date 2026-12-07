@@ -1,0 +1,34 @@
+---
+import TextToolPage from '../../layouts/TextToolPage.astro';
+import FontMixer from '../../components/tools/FontMixer';
+---
+
+<TextToolPage slug="font-mixer" name="Font Mixer"
+  title="Font Mixer – Combine Two Unicode Text Styles | Fontoza"
+  description="Mix two copy-and-paste Unicode text styles in one caption, bio or message. Style the first line separately or alternate styles across lines."
+  intro="Make the first line stand out and leave the rest plain, or alternate two Unicode styles across your text. Preview and copy the whole result at once."
+  related={[
+    { label: 'Clean up line breaks', href: '/tools/line-break-generator/' },
+    { label: 'Remove fancy text', href: '/tools/remove-fancy-text/' },
+    { label: 'Browse individual text styles', href: '/fonts/' },
+    { label: 'See bold underline text', href: '/fonts/bold-underline-text/' },
+  ]}
+>
+  <FontMixer client:load />
+  <Fragment slot="guide">
+    <section class="space-y-3">
+      <h2 class="text-2xl font-bold text-[var(--color-text)]">Mix fonts for a title and body</h2>
+      <p>Put the heading on its own line, then enter the details underneath. In <strong>First line, then remaining lines</strong> mode, choose bold for the heading and plain for the rest. This makes it easier to scan the important details without styling every word.</p>
+      <p>For example, select <strong>Load example</strong> to see “Sketch club” appear in bold while the invitation below stays readable in ordinary text. Choose cursive for a softer heading, or monospace for a label.</p>
+    </section>
+    <section class="space-y-3">
+      <h2 class="text-2xl font-bold text-[var(--color-text)]">Alternate styles for short lists</h2>
+      <p>Use <strong>Alternating lines</strong> for pairs such as a prompt and answer, or a label and description. Put each on a separate line. Blank lines stay in the output and don’t change which style is used next.</p>
+      <p>The pattern follows the line breaks you typed, not lines that visually wrap on a narrow screen. The mixer replaces supported letters and digits only; emoji and characters without a matching variant stay as entered.</p>
+    </section>
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-[var(--color-text)]">Are these font files?</h2>
+      <p>No. The styles are Unicode characters. Screen readers and apps can handle them differently, and some characters may render as boxes. Keep names, instructions and contact details plain, and check the result in the destination before publishing.</p>
+    </section>
+  </Fragment>
+</TextToolPage>

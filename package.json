@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "check": "astro check",
+    "test:tools": "node --test scripts/text-workbench.test.mjs",
     "verify:build": "node scripts/verify-build.mjs",
     "preview": "astro preview",
     "astro": "astro"
