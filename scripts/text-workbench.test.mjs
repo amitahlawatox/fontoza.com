@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { cleanLineBreaks, mixLineStyles, normalizeLineEndings } from '../src/lib/text-workbench.ts';
+import { applyStyle } from '../src/components/tool/utils/transform.ts';
+
+test('Zalgo intensities add only combining marks and preserve whitespace', () => {
+  const original = 'Signal lost!\tGlitch 24\nAgain';
+  const outputs = ['zalgoLight', 'zalgoMedium', 'zalgoHeavy'].map((intensity) => applyStyle(original, {}, intensity));
+  for (const value of outputs) assert.equal(value.replace(/\p{Mark}/gu, ''), original);
+  assert.ok(outputs[0].length < outputs[1].length && outputs[1].length < outputs[2].length);
+});
 
 test('normalises Windows, older Mac and Unix line endings', () => {
   assert.equal(normalizeLineEndings('One\r\nTwo\rThree\nFour'), 'One\nTwo\nThree\nFour');

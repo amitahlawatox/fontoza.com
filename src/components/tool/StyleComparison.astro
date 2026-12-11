@@ -1,8 +1,8 @@
 ---
 import { ITALIC_MAP } from '../../lib/unicode/maps/italic';
 import { SANS_ITALIC_MAP } from '../../lib/unicode/maps/sans-italic';
-import { zalgoLight, zalgoMedium, zalgoHeavy } from '../../lib/unicode/decorators';
 import { transform } from '../../lib/unicode/transform';
+import { applyStyle } from './utils/transform';
 
 interface Props {
   kind: 'italic' | 'zalgo';
@@ -15,9 +15,9 @@ const options = italic ? [
   { label: 'Serif italic', text: transform(sample, ITALIC_MAP), use: 'Slanted letters with small finishing strokes.' },
   { label: 'Sans-serif italic', text: transform(sample, SANS_ITALIC_MAP), use: 'Slanted letters without the finishing strokes.' },
 ] : [
-  { label: 'Light glitch', text: zalgoLight(sample), use: 'A small distortion for a phrase you still want people to read.' },
-  { label: 'Regular glitch', text: zalgoMedium(sample), use: 'The setting used in the generator above. Try it on a short title.' },
-  { label: 'Heavy glitch', text: zalgoHeavy(sample), use: 'A dense effect for decorative accents. Keep important text plain.' },
+  { label: 'Light glitch', text: applyStyle(sample, {}, 'zalgoLight'), use: 'A small distortion for a phrase you still want people to read.' },
+  { label: 'Regular glitch', text: applyStyle(sample, {}, 'zalgoMedium'), use: 'The setting used in the generator above. Try it on a short title.' },
+  { label: 'Heavy glitch', text: applyStyle(sample, {}, 'zalgoHeavy'), use: 'A dense effect for decorative accents. Keep important text plain.' },
 ];
 ---
 
