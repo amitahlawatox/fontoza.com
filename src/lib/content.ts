@@ -155,29 +155,15 @@ One thing to keep in mind: Unicode bold characters are not the same as semantic 
       { label: 'Quote line', text: 'Stay curious', useCase: 'Set a short quotation apart from surrounding plain text.' },
       { label: 'Creator credit', text: 'Made by Maya', useCase: 'Use an editorial-looking signature at the end of a caption.' },
     ],
-    longDescription: `Italic text in typography traditionally signals emphasis, titles, foreign words, or a shift in voice. In the world of social media and messaging, where you cannot apply HTML or CSS formatting, Unicode Mathematical Italic characters offer the only way to achieve true italic text that survives copy-paste.
+    longDescription: `This generator replaces supported letters with Unicode mathematical italic characters. The slant is part of the copied characters rather than a setting attached to the text, so you can try it in plain text fields without an italic button. What it looks like depends on the device and the fonts available in the receiving app.
 
-The Mathematical Italic block (U+1D434 and surrounding) contains slanted versions of every letter. These are characters used in mathematical notation to represent variables and formulas — the italic style we use for social media is a side effect of mathematics needing a visually distinct letter style. One special case: the lowercase letter h uses the Unicode character ℎ (U+210E, Planck Constant), which is the conventional mathematical italic lowercase h.
+Use it for a short quote, creator credit, or decorative profile line. If the destination has native italic formatting, use that for ordinary emphasis, document text, and longer passages. It keeps the original characters intact. Keep usernames, contact details, and other text people may need to read aloud or search for in plain text.
 
-Italic text is subtler than bold text, which makes it useful for different purposes. Where bold text demands attention with weight, italic text invites attention with elegance. In Instagram bios, italic phrases feel more like a personal statement than a marketing claim. In long captions, an italic phrase pulls the reader's eye to something intimate or considered. It reads as thought, emphasis, and nuance rather than authority.
-
-For TikTok creators, italic text in the bio reads as aspirational and artistic. Motivational coaches, writers, photographers, and musicians find that italic bios communicate creative identity. The slant implies movement and dynamism — appropriate for video-first platforms.
-
-On Twitter, italic Unicode is particularly effective in quote-tweets. When you quote a tweet and add your commentary in italic, there is an implied typographic distinction between "their words" and "my interpretation" — a convention borrowed from editorial writing that resonates with readers accustomed to journalism and commentary.
-
-Unlike bold text, italic Unicode characters do not have dedicated digit equivalents — numbers pass through as regular characters. This actually creates a useful visual rhythm: regular-weight numbers embedded in italic text look like anchoring facts amid flowing prose.
-
-Discord uses italic Unicode well in roleplay servers and aesthetic communities. Server descriptions, channel topics, and pinned messages in italic Unicode convey a different personality than regular or Markdown-italic text. Roleplay communities especially appreciate unicode italic for character names and story flavor text because it persists regardless of user formatting settings.
-
-The difference between Mathematical Italic and Sans-Serif Italic is notable: Italic has slight serifs (it looks like the italic style of a traditional serif typeface), while Sans-Serif Italic (𝘈𝘣𝘤) is cleaner and more contemporary. For most social media contexts, regular italic feels warmer and more personal; sans-serif italic feels more modern and editorial.
-
-Combining italic with other effects produces interesting results. Italic with a combining strikethrough (̶) creates a style popular in editorial and humor contexts — it reads like a corrected first draft. Bold italic combines weight with lean, making it the most expressive of the pure mathematical font styles.
-
-Accessibility note: most screen readers pronounce italic Unicode characters the same as their regular counterparts, but some may read them as "mathematical italic letter A" rather than just "A." For general social media use, this is rarely an issue, but worth knowing if your audience includes people who rely on screen readers.`,
+Numbers and unsupported characters are left unchanged. The lowercase h is a special case: its mathematical italic form is the character ℎ (U+210E). If any letter renders as an empty box, try the same phrase in the other style above or keep it plain.`,
     faqs: [
       {
         question: 'How is Unicode italic different from pressing the italic button?',
-        answer: 'The italic button in word processors applies CSS font-style: italic, which slants the current font. This style is stripped when you paste into Instagram, Twitter, or most apps. Unicode italic characters are actual Unicode code points that are visually slanted by design — they survive any paste operation.',
+        answer: 'An italic button changes the formatting of ordinary text. That formatting can be lost when pasted into a plain text field. The generator changes the characters themselves, but the receiving app still needs to accept and render those characters.',
       },
       {
         question: 'Why does the letter h look different in italic?',
@@ -189,7 +175,7 @@ Accessibility note: most screen readers pronounce italic Unicode characters the 
       },
       {
         question: 'Can I use italic text in my name on TikTok?',
-        answer: 'Your TikTok display name (the one people see on your profile) supports Unicode italic. The @username handle does not — it only allows basic Latin characters, numbers, underscores, and periods.',
+        answer: 'Try a short preview in the display name field before saving. Display names and @usernames can accept different characters, so do not assume a style that works in one field will work in the other.',
       },
       {
         question: 'Are numbers included in the italic font?',
@@ -209,7 +195,7 @@ Accessibility note: most screen readers pronounce italic Unicode characters the 
       },
       {
         question: 'Does italic text affect SEO?',
-        answer: 'Not positively. Search engines do not recognize Unicode italic letters as equivalent to their regular counterparts. For any content you want to rank in search, use HTML semantic tags like <em> instead of Unicode italic. For social media, Unicode italic is ideal.',
+        answer: 'Decorative characters are not a ranking tactic. For webpage copy that needs to be searchable and accessible, keep the original letters and use native formatting or semantic HTML for emphasis.',
       },
     ],
   },
@@ -892,15 +878,12 @@ Digits have sans-serif equivalents (𝟢–𝟫 from the Mathematical Sans-Serif
 
   {
     styleId: 'zalgo-text',
-    longDescription: `Zalgo text is created by stacking multiple Unicode combining diacritics above, below, and through each character, producing text that appears to be corrupted, glitching, or "bleeding" visually. The medium intensity version on this site applies 4 combining characters above and below each letter — enough to create a clearly disturbing visual effect while remaining technically readable.
+    intro: 'Turn a short phrase into glitchy, copyable Zalgo text. Compare three intensities below to see how much of the original phrase stays readable.',
+    longDescription: `Zalgo text adds Unicode combining marks above, below, and through letters. The original letters remain, but the stacked marks make them look distorted. The marks are part of the copied text, so a short phrase can take up many more characters than it appears to.
 
-The name "Zalgo" comes from an internet creepypasta about a corrupting entity. Zalgo text became a widespread internet meme and creative tool in the late 2000s and continues to be used for horror aesthetics, glitch art, troll content, and any context where "corrupted data" is the desired visual theme.
+Use light Zalgo for a readable label, regular Zalgo for a short glitch-art caption, or heavy Zalgo as a decorative accent. The same phrase can look different across apps and devices: marks may pile up, get clipped, or be rejected by a field. Paste a short test first, and keep instructions, names people need to find, and other essential text undecorated.
 
-Discord is the primary home of heavy Zalgo text — horror servers, creepypasta communities, and experimental text channels regularly use it. Very heavy Zalgo can break Discord's line-height rendering, causing extreme visual overflow that some users find disorienting (which is often intentional).
-
-Twitter glitch-art accounts, horror fiction writers, and meme accounts use Zalgo for atmospheric effect. A tweet in zalgo text immediately signals "horror" or "corrupted" without any image needed.
-
-Instagram uses zalgo more sparingly — usually as an accent in Halloween content, dark aesthetic profiles, and horror creator bios. Very heavy zalgo in an Instagram bio can be hard to read, so the light version is generally more practical.`,
+To make a glitched phrase readable again, start with the original text if you have it. A cleanup tool can remove marks, but it cannot reliably tell a decorative mark from an accent that was already part of the original spelling.`,
     faqs: [
       {
         question: 'What is zalgo text?',
@@ -912,7 +895,7 @@ Instagram uses zalgo more sparingly — usually as an accent in Halloween conten
       },
       {
         question: 'Does zalgo text work on all platforms?',
-        answer: 'Zalgo text works anywhere that renders Unicode combining characters — Instagram, Discord, Twitter, and most platforms. Very heavy zalgo may cause rendering issues in some apps.',
+        answer: 'Not always. Some fields accept combining marks, but apps and devices may display, clip, or reject the same text differently. Try a short example in the field first.',
       },
       {
         question: 'Is there a lighter and heavier version?',

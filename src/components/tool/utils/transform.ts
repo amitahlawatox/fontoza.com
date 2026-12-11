@@ -72,8 +72,9 @@ const ZALGO_DOWN_MEDIUM = [...ZALGO_DOWN_LIGHT, '̜', '̝', '̞', '̟', '̠', '�
 const ZALGO_DOWN_HEAVY = [...ZALGO_DOWN_MEDIUM, '̥', '̦', '̩', '̪', '̫', '̬', '̭', '̮', '̯', '̰', '̱', '̲', '̳'];
 
 const ZALGO_MID_LIGHT = ['̕', '̛'];
-const ZALGO_MID_MEDIUM = [...ZALGO_MID_LIGHT, '̀', '́', 'น'];
-const ZALGO_MID_HEAVY = [...ZALGO_MID_MEDIUM, '͡', '͢', 'ͧ', 'ͨ', 'ʹ', '͵', 'Ͷ', 'ͷ', '͸'];
+// Only combining marks belong here: letters and symbols survive Zalgo cleanup.
+const ZALGO_MID_MEDIUM = [...ZALGO_MID_LIGHT, '\u0340', '\u0341', '\u0358'];
+const ZALGO_MID_HEAVY = [...ZALGO_MID_MEDIUM, '\u0321', '\u0322', '\u0327', '\u0328', '\u0334', '\u0335', '\u0336', '\u0337', '\u0338'];
 
 function pickDet<T>(arr: T[], seed: number): T {
   return arr[Math.abs(seed) % arr.length];
@@ -85,7 +86,7 @@ function applyZalgo(text: string, intensity: number, level: 'light' | 'medium' |
   const midArr = level === 'heavy' ? ZALGO_MID_HEAVY : level === 'medium' ? ZALGO_MID_MEDIUM : ZALGO_MID_LIGHT;
 
   return [...text].map((char, i) => {
-    if (char === ' ') return char;
+    if (/\s/u.test(char)) return char;
     let result = char;
     for (let j = 0; j < intensity; j++) result += pickDet(upArr, i * 7 + j);
     for (let j = 0; j < intensity; j++) result += pickDet(downArr, i * 11 + j);
