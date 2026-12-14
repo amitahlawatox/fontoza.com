@@ -52,7 +52,7 @@ const link = 'font-semibold text-indigo-700 underline underline-offset-4 dark:te
             <div class="min-w-0 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
               <h3 id={`${id}-label`} class="font-bold text-[var(--color-text)]">{label}</h3>
               <p id={id} aria-hidden="true" class="unicode-preview mt-2 break-all text-2xl text-[var(--color-text)]">{text}</p>
-              <button type="button" hidden data-alphabet-copy={id} aria-label={`Copy ${label.toLowerCase()} alphabet`}
+              <button type="button" hidden data-alphabet-copy={id} aria-label={`Copy alphabet: ${label.toLowerCase()}`}
                 class="mt-3 min-h-11 rounded-xl border border-[var(--color-border)] px-3 py-2 text-sm font-semibold text-[var(--color-text)] hover:border-indigo-400 focus-visible:outline-2 focus-visible:outline-indigo-500">Copy alphabet</button>
             </div>
           ))}
@@ -88,7 +88,7 @@ const link = 'font-semibold text-indigo-700 underline underline-offset-4 dark:te
       <section class="max-w-3xl space-y-4">
         <h2 class="text-2xl font-bold text-[var(--color-text)]">Common questions</h2>
         <div><h3 class="font-bold text-[var(--color-text)]">Why do some cursive letters look different?</h3>
-          <p>The chart uses Unicode Mathematical Script and Mathematical Bold Script characters. Some regular letters, such as script B (<code>U+212C</code>), were already encoded in Letterlike Symbols. The <a class={link} href="https://www.unicode.org/reports/tr25/tr25-16.html#Alphabetic">Unicode Consortium’s mathematics report</a> explains why the alphabets reuse them. The characters aren’t a guide to how letters should connect in handwriting.</p></div>
+          <p>The chart uses Unicode Mathematical Script and Mathematical Bold Script characters. Some regular letters, such as script B (<code>U+212C</code>), were already encoded in Letterlike Symbols. The <a class={link} href="https://www.unicode.org/reports/tr25/tr25-17.html#mathematical_alphabets">Unicode Consortium’s mathematics report</a> explains why the alphabets reuse them. The characters aren’t a guide to how letters should connect in handwriting.</p></div>
         <div><h3 class="font-bold text-[var(--color-text)]">What if the letters paste as boxes or sound wrong in a screen reader?</h3>
           <p>Try a short sample in the destination and keep a plain-text version. Unicode recommends using normal formatting for ordinary text instead of mathematical characters. If you need to undo the appearance in decorative text, use <a class={link} href="/tools/remove-fancy-text/">Remove Fancy Text</a>.</p></div>
       </section>
