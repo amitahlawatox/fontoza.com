@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { cleanLineBreaks, mixLineStyles, normalizeLineEndings } from '../src/lib/text-workbench.ts';
+import { cleanLineBreaks, mixLineStyles, normalizeLineEndings, styleSelectedText } from '../src/lib/text-workbench.ts';
 import { applyStyle } from '../src/components/tool/utils/transform.ts';
+import { BOLD_MAP } from '../src/lib/unicode/maps/bold.ts';
 
 test('Zalgo intensities add only combining marks and preserve whitespace', () => {
   const original = 'Signal lost!\tGlitch 24\nAgain';
@@ -38,4 +39,33 @@ test('alternates over text lines and preserves whitespace-only lines', () => {
   const b = { x: '𝑥' };
   assert.equal(mixLineStyles('x\r\n\t\r\nx\nx', a, b, 'alternate'), '𝐱\n\t\n𝑥\n𝐱');
   assert.equal(mixLineStyles('', a, b, 'lead'), '');
+});
+
+test('styles the selected occurrence only and preserves all surrounding text', () => {
+  const text = 'Go now, or go now!\r\n\tSend 2 updates.';
+  const start = text.lastIndexOf('go now');
+  assert.equal(styleSelectedText(text, { start, end: start + 'go now'.length }, BOLD_MAP),
+    'Go now, or 𝐠𝐨 𝐧𝐨𝐰!\r\n\tSend 2 updates.');
+});
+
+test('supports selections across line breaks and preserves emoji and accents within them', () => {
+  const text = '🌱 A2 café e\u0301 👩\u200d💻\nZ!';
+  assert.equal(styleSelectedText(text, { start: text.indexOf('A'), end: text.length }, BOLD_MAP),
+    '🌱 𝐀𝟐 𝐜𝐚𝐟é e\u0301 👩\u200d💻\n𝐙!');
+});
+
+test('does not transform selections that split an emoji, combining mark or ZWJ sequence', () => {
+  for (const sequence of ['🌱', 'e\u0301', '👩\u200d💻']) {
+    const text = `A${sequence}B`;
+    for (let index = 2; index < 1 + sequence.length; index += 1) {
+      assert.equal(styleSelectedText(text, { start: 0, end: index }, BOLD_MAP), text);
+      assert.equal(styleSelectedText(text, { start: index, end: text.length }, BOLD_MAP), text);
+    }
+  }
+});
+
+test('leaves text unchanged for collapsed and invalid selection offsets', () => {
+  for (const [start, end] of [[0, 0], [2, 1], [-1, 3], [0, 4], [0.5, 2], [0, NaN]]) {
+    assert.equal(styleSelectedText('ABC', { start, end }, BOLD_MAP), 'ABC');
+  }
 });

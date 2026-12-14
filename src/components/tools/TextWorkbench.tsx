@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref, ReactEventHandler } from 'react';
 
 export const editorField = 'w-full min-w-0 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2.5 text-base text-[var(--color-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500';
 export const editorButton = 'min-h-11 rounded-xl border border-[var(--color-border)] px-4 py-2 text-sm font-semibold text-[var(--color-text)] hover:bg-[var(--color-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:opacity-50';
@@ -11,9 +11,14 @@ interface Props {
   sample: string;
   onInput: (value: string) => void;
   children: ReactNode;
+  controlsBeforeEditor?: boolean;
+  inputRef?: Ref<HTMLTextAreaElement>;
+  onInputSelect?: ReactEventHandler<HTMLTextAreaElement>;
+  inputDescribedBy?: string;
 }
 
-export default function TextWorkbench({ id, input, output, sample, onInput, children }: Props) {
+export default function TextWorkbench({ id, input, output, sample, onInput, children,
+  controlsBeforeEditor, inputRef, onInputSelect, inputDescribedBy }: Props) {
   const resultRef = useRef<HTMLTextAreaElement>(null);
   const [copyFeedback, setCopyFeedback] = useState<{ text: string; message: string } | null>(null);
 
@@ -33,16 +38,20 @@ export default function TextWorkbench({ id, input, output, sample, onInput, chil
     onInput(text);
   }
 
+  const controls = <div onChange={() => setCopyFeedback(null)}>{children}</div>;
+
   return (
     <div className="min-w-0 space-y-5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-6">
       <div className="flex flex-wrap gap-2">
         <button type="button" className={editorButton} onClick={() => changeInput(sample)}>Load example</button>
         <button type="button" className={editorButton} disabled={!input} onClick={() => changeInput('')}>Clear text</button>
       </div>
+      {controlsBeforeEditor && controls}
       <div className="grid gap-4 md:grid-cols-2">
         <div className="min-w-0">
           <label htmlFor={`${id}-input`} className="mb-2 block text-sm font-semibold">Your text</label>
-          <textarea id={`${id}-input`} value={input} onChange={(event) => changeInput(event.target.value)} rows={8}
+          <textarea id={`${id}-input`} ref={inputRef} value={input} onChange={(event) => changeInput(event.target.value)}
+            onSelect={onInputSelect} aria-describedby={inputDescribedBy} rows={8}
             maxLength={20000} className={editorField} placeholder="Type or paste your text here" />
         </div>
         <div className="min-w-0">
@@ -51,7 +60,7 @@ export default function TextWorkbench({ id, input, output, sample, onInput, chil
             className={editorField} placeholder="Your result appears here" />
         </div>
       </div>
-      <div onChange={() => setCopyFeedback(null)}>{children}</div>
+      {!controlsBeforeEditor && controls}
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" onClick={copyResult} disabled={!output}
           className="min-h-11 rounded-xl bg-indigo-600 px-5 py-2 text-sm font-bold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:opacity-50">

@@ -5,8 +5,8 @@ import FontMixer from '../../components/tools/FontMixer';
 
 <TextToolPage slug="font-mixer" name="Font Mixer"
   title="Font Mixer – Combine Two Unicode Text Styles | Fontoza"
-  description="Mix two copy-and-paste Unicode text styles in one caption, bio or message. Style the first line separately or alternate styles across lines."
-  intro="Make the first line stand out and leave the rest plain, or alternate two Unicode styles across your text. Preview and copy the whole result at once."
+  description="Mix copy-and-paste Unicode text styles in one caption, bio or message. Style selected words, the first line, or alternating lines."
+  intro="Style a phrase, make the first line stand out, or alternate two Unicode styles across your text. Preview and copy the whole result at once."
   related={[
     { label: 'Clean up line breaks', href: '/tools/line-break-generator/' },
     { label: 'Remove fancy text', href: '/tools/remove-fancy-text/' },
@@ -25,6 +25,11 @@ import FontMixer from '../../components/tools/FontMixer';
       <h2 class="text-2xl font-bold text-[var(--color-text)]">Alternate styles for short lists</h2>
       <p>Use <strong>Alternating lines</strong> for pairs such as a prompt and answer, or a label and description. Put each on a separate line. Blank lines stay in the output and don’t change which style is used next.</p>
       <p>The pattern follows the line breaks you typed, not lines that visually wrap on a narrow screen. The mixer replaces supported letters and digits only; emoji and characters without a matching variant stay as entered.</p>
+    </section>
+    <section class="space-y-3">
+      <h2 class="text-2xl font-bold text-[var(--color-text)]">Style just a few words in a caption</h2>
+      <p>In <strong>Selected words</strong> mode, load the example and highlight “Friday at 6” in Your text. Choose a style to see just that phrase change in the preview. Copy the whole result to keep the original line breaks and surrounding words.</p>
+      <p>To start over, clear the selection or edit your original text, then highlight a new phrase. Keep links, handles and any information readers need to find or hear in plain text.</p>
     </section>
     <section class="space-y-3">
       <h2 class="text-xl font-bold text-[var(--color-text)]">Are these font files?</h2>
