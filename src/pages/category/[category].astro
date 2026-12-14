@@ -111,6 +111,12 @@ const schemaList = [
     <!-- FontConverter filtered to this category -->
     <FontConverter client:idle styles={serializedStyles} />
 
+    {category.id === 'script-fonts' && (
+      <p class="mt-6 max-w-2xl text-sm leading-relaxed text-[var(--color-text-muted)]">
+        Looking for a specific letter? Use the <a href="/guides/cursive-alphabet/" class="font-semibold text-indigo-700 underline underline-offset-4 dark:text-indigo-300">Cursive Alphabet A–Z reference</a> to compare uppercase and lowercase letters in regular and bold cursive.
+      </p>
+    )}
+
     <div class="mt-10">
       <AdSlot slot="mid" />
     </div>
