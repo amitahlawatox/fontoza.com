@@ -1,0 +1,121 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/layout/Header.astro';
+import Footer from '../../components/layout/Footer.astro';
+import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
+import { siteUrl } from '../../lib/site';
+import { CURSIVE_MAP } from '../../lib/unicode/maps/cursive';
+import { BOLD_CURSIVE_MAP } from '../../lib/unicode/maps/bold-cursive';
+import { transform } from '../../lib/unicode/transform';
+
+const name = 'Cursive Alphabet A–Z';
+const title = 'Cursive Alphabet A–Z: Uppercase and Lowercase | Fontoza';
+const description = 'Compare all 26 uppercase and lowercase letters in regular and bold Unicode cursive. Copy an alphabet and see what changes when you paste it.';
+const canonical = siteUrl('/guides/cursive-alphabet/');
+const publisher = { '@type': 'Organization', name: 'Fontoza', url: siteUrl('/') };
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: name, description, url: canonical,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonical }, author: publisher, publisher,
+};
+const uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const lowercase = uppercase.toLowerCase();
+const alphabets = [
+  { id: 'script-upper', label: 'Regular cursive uppercase', text: transform(uppercase, CURSIVE_MAP) },
+  { id: 'script-lower', label: 'Regular cursive lowercase', text: transform(lowercase, CURSIVE_MAP) },
+  { id: 'bold-upper', label: 'Bold cursive uppercase', text: transform(uppercase, BOLD_CURSIVE_MAP) },
+  { id: 'bold-lower', label: 'Bold cursive lowercase', text: transform(lowercase, BOLD_CURSIVE_MAP) },
+];
+const letters = [...uppercase].map((upper, i) => ({
+  upper, lower: lowercase[i], regular: `${CURSIVE_MAP[upper]} ${CURSIVE_MAP[lowercase[i]]}`,
+  bold: `${BOLD_CURSIVE_MAP[upper]} ${BOLD_CURSIVE_MAP[lowercase[i]]}`,
+}));
+const link = 'font-semibold text-indigo-700 underline underline-offset-4 dark:text-indigo-300';
+---
+
+<Layout {title} {description} {canonical} ogImage={siteUrl('/og-image.png')} {schema}>
+  <Header />
+  <main id="main-content" class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Script Fonts', href: '/category/script-fonts/' }, { label: name }]} />
+    <article class="space-y-10 leading-relaxed text-[var(--color-text-muted)]">
+      <header class="max-w-3xl">
+        <p class="mb-2 text-sm font-bold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">Copyable Unicode reference</p>
+        <h1 class="text-3xl font-black leading-tight text-[var(--color-text)] sm:text-4xl">{name}</h1>
+        <p class="mt-4 text-lg">Look up any uppercase or lowercase letter in regular and bold cursive. This chart is for digital copy and paste, not a handwriting worksheet: it shows letter shapes, not pen strokes or joins.</p>
+        <p class="mt-3"><a href="#letter-chart" class:list={['inline-flex min-h-11 items-center', link]}>Jump to the A–Z letter chart</a></p>
+      </header>
+
+      <section aria-labelledby="copy-heading">
+        <h2 id="copy-heading" class="text-2xl font-bold text-[var(--color-text)]">Copy a full cursive alphabet</h2>
+        <p class="mt-2">The rows are in English alphabetical order. For one character instead of the full set, select it in the chart below.</p>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          {alphabets.map(({ id, label, text }) => (
+            <div class="min-w-0 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+              <h3 id={`${id}-label`} class="font-bold text-[var(--color-text)]">{label}</h3>
+              <p id={id} aria-hidden="true" class="unicode-preview mt-2 break-all text-2xl text-[var(--color-text)]">{text}</p>
+              <button type="button" hidden data-alphabet-copy={id} aria-label={`Copy ${label.toLowerCase()} alphabet`}
+                class="mt-3 min-h-11 rounded-xl border border-[var(--color-border)] px-3 py-2 text-sm font-semibold text-[var(--color-text)] hover:border-indigo-400 focus-visible:outline-2 focus-visible:outline-indigo-500">Copy alphabet</button>
+            </div>
+          ))}
+        </div>
+        <p id="alphabet-copy-status" role="status" class="mt-2 min-h-5 text-sm"></p>
+      </section>
+
+      <section aria-labelledby="letter-chart">
+        <h2 id="letter-chart" class="text-2xl font-bold text-[var(--color-text)]">Cursive letter chart</h2>
+        <table class="mt-4 w-full table-fixed border-collapse text-left text-sm">
+          <caption class="mb-3 text-left">Each cell displays the uppercase letter first and its lowercase partner second.</caption>
+          <thead class="border-b border-[var(--color-border)] text-[var(--color-text)]">
+            <tr><th scope="col" class="w-1/4 p-2">Plain</th><th scope="col" class="p-2">Regular cursive</th><th scope="col" class="p-2">Bold cursive</th></tr>
+          </thead>
+          <tbody>
+            {letters.map(({ upper, lower, regular, bold }) => (
+              <tr class="border-b border-[var(--color-border)]">
+                <th scope="row" class="p-2 font-semibold text-[var(--color-text)]">{upper} {lower}</th>
+                <td class="unicode-preview p-2 text-xl text-[var(--color-text)]"><span aria-hidden="true">{regular}</span><span class="sr-only">{upper} and {lower} in regular cursive</span></td>
+                <td class="unicode-preview p-2 text-xl text-[var(--color-text)]"><span aria-hidden="true">{bold}</span><span class="sr-only">{upper} and {lower} in bold cursive</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="max-w-3xl space-y-3">
+        <h2 class="text-2xl font-bold text-[var(--color-text)]">Which style should I use?</h2>
+        <p>Compare <strong>Rose 12</strong> in regular cursive (<span aria-hidden="true">{transform('Rose 12', CURSIVE_MAP)}</span><span class="sr-only">regular cursive example</span>) and bold cursive (<span aria-hidden="true">{transform('Rose 12', BOLD_CURSIVE_MAP)}</span><span class="sr-only">bold cursive example</span>). Both keep the digits plain. Try regular for a small decorative accent and bold for a heavier one; the exact shapes and weight depend on the receiving app’s fonts.</p>
+        <p>To style a name or a short phrase rather than one letter at a time, use the <a class={link} href="/fonts/cursive-font/">regular Cursive Text generator</a> or the <a class={link} href="/fonts/bold-cursive-font/">Bold Cursive generator</a>. Leave usernames, instructions and other essential text in ordinary letters.</p>
+      </section>
+
+      <section class="max-w-3xl space-y-4">
+        <h2 class="text-2xl font-bold text-[var(--color-text)]">Common questions</h2>
+        <div><h3 class="font-bold text-[var(--color-text)]">Why do some cursive letters look different?</h3>
+          <p>The chart uses Unicode Mathematical Script and Mathematical Bold Script characters. Some regular letters, such as script B (<code>U+212C</code>), were already encoded in Letterlike Symbols. The <a class={link} href="https://www.unicode.org/reports/tr25/tr25-16.html#Alphabetic">Unicode Consortium’s mathematics report</a> explains why the alphabets reuse them. The characters aren’t a guide to how letters should connect in handwriting.</p></div>
+        <div><h3 class="font-bold text-[var(--color-text)]">What if the letters paste as boxes or sound wrong in a screen reader?</h3>
+          <p>Try a short sample in the destination and keep a plain-text version. Unicode recommends using normal formatting for ordinary text instead of mathematical characters. If you need to undo the appearance in decorative text, use <a class={link} href="/tools/remove-fancy-text/">Remove Fancy Text</a>.</p></div>
+      </section>
+    </article>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  const status = document.getElementById('alphabet-copy-status');
+  if (status) document.querySelectorAll<HTMLButtonElement>('[data-alphabet-copy]').forEach((button) => {
+    const sample = document.getElementById(button.dataset.alphabetCopy ?? '');
+    if (!sample) return;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(sample.textContent?.trim() ?? '');
+        status.textContent = 'Alphabet copied.';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(sample);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        status.textContent = 'Automatic copy was unavailable. The alphabet is selected for manual copy.';
+      }
+    });
+  });
+</script>
