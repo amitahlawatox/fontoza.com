@@ -270,55 +270,32 @@ Bold italic pairs well with other Unicode styles in the same post or bio. A comm
 
   {
     styleId: 'gothic-font',
-    longDescription: `Gothic text — more precisely called Fraktur or Blackletter — is one of the most dramatically distinctive Unicode text styles available. It has deep historical roots: this letterform was the dominant script of German-speaking regions from the 12th century through the mid-20th century, used for everything from religious manuscripts to newspapers and books. Today, it carries strong aesthetic associations with medieval history, heavy metal music, tattoo culture, streetwear, and dark or dramatic visual identities.
+    quickAnswer: {
+      heading: 'Test Gothic text in your app',
+      text: 'Type CHIRZAb in the generator below, copy the result, and paste it into the field you want to use. The sample includes the five Fraktur capitals that come from a different part of Unicode. If it displays as expected, test your own text in that same field before sharing.',
+      exampleText: 'CHIRZAb',
+    },
+    longDescription: `This generator makes Fraktur, a blackletter style often called Gothic. It replaces A–Z and a–z with distinct Unicode characters used in mathematical notation. The result is copyable text, not an installable font. For a logo or a long passage, use a blackletter font with ordinary letters instead.
 
-The Unicode Mathematical Fraktur block (beginning at U+1D504) provides a complete set of uppercase and lowercase Fraktur letters. A few letters use special code points: C uses U+212D (Fraktur Capital C = ℭ), H uses U+210C (Black-Letter Capital H = ℌ), I uses U+2111 (Black-Letter Capital I = ℑ), R uses U+211C (Black-Letter Capital R = ℜ), and Z uses U+2128 (Black-Letter Capital Z = ℨ). All other letters come from the main Fraktur block.
+Most of the letters come from Unicode’s Mathematical Alphanumeric Symbols block. Five capitals were already encoded in Letterlike Symbols: C → ℭ (U+212D), H → ℌ (U+210C), I → ℑ (U+2111), R → ℜ (U+211C), and Z → ℨ (U+2128). These are the intended characters, even if their shapes look unfamiliar or vary by font.
 
-Why is Gothic text so popular on social media? It signals a specific aesthetic — one that is simultaneously historical and countercultural. Tattoo artists, heavy metal fans, streetwear brands, dark fiction writers, and people interested in Gothic or medieval aesthetics gravitate toward Fraktur text as a visual shorthand for their identity. A Gothic Instagram bio says "I know what I'm about" in a way that regular text never could.
-
-Discord communities that focus on gaming (especially dark fantasy games like Elden Ring, Dark Souls, or Baldur's Gate), metal music, occultism, and alternative lifestyles make heavy use of Gothic Unicode text. Server names, role titles, and channel names in Fraktur immediately set the aesthetic tone before a new member even reads the rules.
-
-Instagram accounts in the tattoo, streetwear, grunge, vintage, and dark aesthetics spaces regularly use Gothic text in their bios and captions. It signals niche membership — followers who see a Fraktur bio immediately understand the aesthetic territory they are entering.
-
-Twitter use is more niche but impactful: a single tweet in Gothic Unicode stops the scroll because it is so visually foreign in a standard timeline. Music critics, horror writers, and aesthetic accounts use it strategically for announcements or for text that is meant to feel weighty and significant.
-
-The Bold Gothic (Bold Fraktur) variant available on this site takes the drama even further — the heavier strokes make the medieval aesthetic even more pronounced and readable even at small sizes.
-
-One practical note about Gothic text: Fraktur letterforms can be harder to read for some people, especially those not familiar with the script. Upper-case letters in particular look quite different from their Roman equivalents. If readability is a priority (long captions, important announcements), consider using Gothic for display text only — a word or phrase — and regular text for the content that needs to be read. This is actually the traditional use of Fraktur in print design: it was used for display headlines and chapter headings, with more readable text for body copy.
-
-For maximum impact, Gothic text pairs well with dark imagery, high-contrast photography, and minimalist designs where the letterform can take center stage. Combining Gothic text with a combining underline or strikethrough creates effects that feel like illuminated manuscript annotations — beautiful and dramatic.`,
+Use Gothic Unicode for a short decorative phrase. Screen readers and search tools may handle these characters differently from ordinary letters, so keep important names, links, and instructions in plain text.`,
     faqs: [
       {
-        question: 'What is Gothic or Fraktur text?',
-        answer: 'Gothic text (also called Fraktur or Blackletter) is a letterform style developed in medieval Europe and widely used through the 20th century. In Unicode, it exists as the Mathematical Fraktur block — a set of characters used in mathematical notation that double as aesthetic display text for social media.',
+        question: 'Why do I see boxes after pasting Gothic text?',
+        answer: 'If the field accepts the text but shows boxes, the app or device may not have a font that can display those characters. A working preview here only shows how your browser renders them. Check the destination itself and use plain text if the letters are unreadable.',
       },
       {
-        question: 'Why does Gothic text look different from regular letters?',
-        answer: 'Fraktur letterforms developed separately from the Roman/Latin alphabet we use today. They have distinctive angular strokes, decorative flourishes, and different forms for many letters. Upper-case letters especially look dramatically different — for example, Gothic S (𝔖) looks nothing like a regular S.',
-      },
-      {
-        question: 'Is Gothic text hard to read?',
-        answer: 'It can be, especially for people not familiar with Fraktur letterforms. Upper-case letters are hardest to recognize. For short display text like a name or tagline, Gothic is very effective. For longer text that needs to be read quickly, it may be harder to parse.',
-      },
-      {
-        question: 'What platforms support Gothic Unicode text?',
-        answer: 'Gothic Unicode text works on Instagram, TikTok, Twitter, Facebook, Discord, WhatsApp, and YouTube — any platform that renders Unicode. Most modern devices have fonts that include Fraktur characters, though the exact rendering may vary slightly between devices.',
+        question: 'Why won’t my app accept Gothic text in this field?',
+        answer: 'A field can restrict which characters it accepts even when the app displays them elsewhere. If a username field rejects Gothic text, use ordinary letters there. Try the Gothic version in an optional display field, such as a bio, only if that field accepts it.',
       },
       {
         question: 'What is the difference between Gothic and Bold Gothic?',
-        answer: 'Gothic (Fraktur) has regular-weight strokes in the traditional blackletter style. Bold Gothic (Bold Fraktur) uses the Mathematical Bold Fraktur block — the same letterforms but with noticeably heavier strokes. Bold Gothic is more dramatic and readable at smaller sizes.',
+        answer: 'Bold Gothic uses a separate Unicode alphabet, Mathematical Bold Fraktur, rather than applying a bold setting. For example, uppercase H is ℌ in regular Gothic and 𝕳 in Bold Gothic. Bold is a visual alternative, not a guarantee of better rendering.',
       },
       {
-        question: 'Can I use Gothic text in my Discord server name?',
-        answer: 'Yes. Discord server names, channel names, role names, and user bios all support Unicode. Gothic text in server names immediately sets the aesthetic tone for the entire server.',
-      },
-      {
-        question: 'Does Gothic font work on all phones?',
-        answer: 'Most modern smartphones (iOS 14+ and Android 9+) include system fonts with Fraktur characters. Older devices may display empty squares for some Fraktur code points. The characters with special code points (C=ℭ, H=ℌ, I=ℑ, R=ℜ, Z=ℨ) are in the basic multilingual plane and render on virtually all devices.',
-      },
-      {
-        question: 'What kind of content goes well with Gothic text?',
-        answer: 'Gothic text complements dark fantasy, heavy metal, tattoo, streetwear, medieval, Gothic literature, horror, and alternative aesthetics. It is also used in academic and historical contexts where the medieval association adds gravitas.',
+        question: 'Why do numbers, punctuation, or accents stay plain?',
+        answer: 'The generator restyles only A–Z and a–z, so digits, punctuation, emoji, and single-character accented letters like é stay unchanged. If an accent is stored as a separate combining mark, the base letter changes and the accent mark is kept.',
       },
     ],
   },
