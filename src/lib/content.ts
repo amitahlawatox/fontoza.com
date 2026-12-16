@@ -205,65 +205,27 @@ Numbers and unsupported characters are left unchanged. The lowercase h is a spec
     metaTitle: 'Bold Italic Text Generator - Copy & Paste | Fontoza',
     metaDescription: 'Make copyable bold italic Unicode text for headings, names, bios and captions. Preview the strong slanted letters, then copy the result instantly.',
     heading: 'Bold Italic Text Generator',
-    intro: 'Convert ordinary letters to copyable bold italic Unicode for strong headings, display names, captions, formulas, and short emphasis.',
+    intro: 'Turn A–Z and a–z into copyable serif bold italic Unicode for short headings, display names, and captions. Numbers stay as typed.',
     examples: [
       { label: 'Emphasized heading', text: 'Important Update', useCase: 'Give a short heading the combined weight and slant of bold italic.' },
-      { label: 'Creator statement', text: 'Made with Purpose', useCase: 'Create a confident signature or profile statement.' },
+      { label: 'Caption with an accent and a number', text: 'Café 26', useCase: 'C, a, and f change; the é and 26 stay as typed.' },
       { label: 'Gamer name', text: 'Shadow Runner', useCase: 'Style a compact display name without turning it into an image.' },
     ],
-    longDescription: `Bold italic is the typographic combination that signals maximum emphasis — when you need something to be both important and expressive. In print and digital publishing, bold italic is used for book titles in running text, critical warnings, and emotional peaks in narrative writing. In the Unicode standard, Mathematical Bold Italic characters (beginning at U+1D468) bring this combined style to any platform that accepts Unicode.
+    longDescription: `Bold italic combines heavier strokes with a slant. This generator substitutes letters from the Mathematical Alphanumeric Symbols block, so you copy characters rather than applying a font setting. Unicode also defines mathematical bold italic Greek letters, but this generator only converts A–Z and a–z.
 
-What makes bold italic distinctively useful for social media is its expressiveness. Where plain bold text commands authority and plain italic text suggests elegance, bold italic does both at once. It reads as urgent, emotional, and carefully chosen. Content creators who write long-form captions find that a single phrase in bold italic acts like a highlighter — it is the thing the reader will remember when they scroll past.
-
-Instagram bio writers use bold italic to layer meaning into short phrases. Consider "𝑨𝒎𝒃𝒊𝒕𝒊𝒐𝒖𝒔 𝒃𝒚 𝒏𝒂𝒕𝒖𝒓𝒆, 𝑨𝒓𝒕𝒊𝒔𝒕 𝒃𝒚 𝒄𝒉𝒐𝒊𝒄𝒆" — the flowing slant and extra weight make this feel like it was penned by hand, not typed into a form. Paired with a regular-text website link and a cursive tagline, this creates a bio with genuine typographic hierarchy.
-
-Discord servers use bold italic Unicode for rules that carry the highest priority — the combination of weight and slant makes something stand out even in a text-dense rules channel. It is also used in storytelling bots, where narrator text appears in bold italic to distinguish it from character dialogue.
-
-TikTok creators use bold italic for their niche statement — the one phrase that tells a new visitor exactly who the creator is. In the split-second evaluation that decides whether someone follows or scrolls away, a bold italic statement reads more confidently than regular text.
-
-For Twitter, bold italic creates an irresistible combination for quote-tweet commentary. Writing your opinion in bold italic makes it visually stand out from the quoted text above it, creating an automatic visual hierarchy without any HTML. This is particularly effective for opinion writers, critics, and educators building a Twitter presence.
-
-The Mathematical Bold Italic block covers all 26 uppercase (𝑨–𝒁) and lowercase letters (𝒂–𝒛). Like italic, it does not include digit variants, so numbers pass through as regular characters. The letterforms are noticeably more elaborate than regular bold or italic — each character has the thick strokes of bold and the dynamic angle of italic, making them recognizable even at small sizes.
-
-For maximum visual impact with additional effects: combine bold italic with a combining underline (U+0332) to produce underlined bold italic, or with strikethrough for an editorial "crossed out" effect. These combinations are particularly effective in creative writing communities and art-focused accounts.
-
-Bold italic pairs well with other Unicode styles in the same post or bio. A common combination: display name in bold italic, profession in regular text, call-to-action link in small caps. Each distinct style creates a visual layer that guides the eye through the bio in a natural reading sequence.`,
+Try the style on a short decorative phrase when the field has no formatting controls. Paste your result into the intended field to check that it displays and fits. If the app offers native bold and italic, use those controls when possible: the underlying letters stay ordinary text. Keep important names, links, and instructions in plain text so they remain easier to read and find.`,
     faqs: [
       {
-        question: 'What is bold italic Unicode text used for?',
-        answer: 'Bold italic Unicode is used for maximum emphasis in social media bios, captions, and messages. It combines the authority of bold with the expressiveness of italic, making it ideal for taglines, key phrases, and anything you want readers to remember.',
+        question: 'Why do some characters stay plain?',
+        answer: 'Unicode has no matching bold italic digit set. This tool also leaves punctuation, emoji, and single-character accented letters like é as typed. If the accent is stored separately, the base letter changes and the combining accent is kept.',
       },
       {
-        question: 'How does bold italic differ from just bold or just italic?',
-        answer: 'Bold text (𝐇𝐞𝐥𝐥𝐨) has heavy strokes but sits upright. Italic text (𝐻𝑒𝑙𝑙𝑜) is slanted but light in weight. Bold italic (𝑯𝒆𝒍𝒍𝒐) combines heavy strokes with dynamic slant — it is the most visually prominent of the three.',
+        question: 'How does this differ from sans-serif bold italic?',
+        answer: 'Both are heavy and slanted. The serif style here (𝑨𝒃𝒄) has small finishing strokes. Sans-Serif Bold Italic (𝘼𝙗𝙘) uses a separate Unicode alphabet without those strokes.',
       },
       {
-        question: 'Does bold italic work in Instagram bio?',
-        answer: 'Many bio fields accept these Unicode characters, and you can mix them with plain text. Rendering, searchability, and accessibility can vary, so preview the result in the destination app.',
-      },
-      {
-        question: 'Can bold italic be combined with underline or strikethrough?',
-        answer: 'Yes — first generate your bold italic text, then run it through the underline or strikethrough generator on this site. The combining diacritic will apply to whatever characters are there, including bold italic Unicode characters.',
-      },
-      {
-        question: 'Does bold italic text count double on Twitter?',
-        answer: 'Yes. Supplementary plane Unicode characters count as 2 characters each on Twitter. Bold italic letters are in the supplementary plane, so a 10-letter bold italic phrase uses 20 characters of your 280-character budget.',
-      },
-      {
-        question: 'Is there a sans-serif bold italic style?',
-        answer: 'Yes — this site includes Sans-Serif Bold Italic (𝘼𝙗𝙘), which uses the Mathematical Sans-Serif Bold Italic block. It has the same weight and slant as bold italic but with clean, geometric letterforms instead of serif strokes.',
-      },
-      {
-        question: 'Does bold italic work in Facebook posts?',
-        answer: 'Yes. Facebook renders Unicode bold italic characters correctly in posts, comments, and bios. It works well for Facebook page taglines and post headlines where you want emphasis without using all-caps.',
-      },
-      {
-        question: 'Is Mathematical Bold Italic the same as sans-serif bold italic?',
-        answer: 'No. Mathematical Bold Italic uses serif letterforms, while Mathematical Sans-Serif Bold Italic uses clean strokes without serifs. They look similar in weight and slant but are separate Unicode alphabets.',
-      },
-      {
-        question: 'Why is bold italic so popular on social media?',
-        answer: 'In platforms where you cannot use HTML or Markdown, bold italic is one of the few ways to create real visual hierarchy in text. It makes key information literally stand out from the surrounding content, which drives higher attention and engagement.',
+        question: 'Why does it look different after pasting?',
+        answer: 'Different apps or devices can draw the same characters differently, and some fields may reject them. Screen readers and search can also handle them differently from ordinary letters. Check your result in the final field and switch to plain text if it is hard to read.',
       },
     ],
   },
