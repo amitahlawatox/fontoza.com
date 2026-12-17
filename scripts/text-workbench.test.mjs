@@ -3,6 +3,9 @@ import test from 'node:test';
 import { cleanLineBreaks, mixLineStyles, normalizeLineEndings, styleSelectedText } from '../src/lib/text-workbench.ts';
 import { applyStyle } from '../src/components/tool/utils/transform.ts';
 import { BOLD_MAP } from '../src/lib/unicode/maps/bold.ts';
+import { toPlainText } from '../src/lib/unicode/plain-text.ts';
+
+const noCleaning = { removeMarks: false, removeSymbols: false, normalizeWhitespace: false };
 
 test('Zalgo intensities add only combining marks and preserve whitespace', () => {
   const original = 'Signal lost!\tGlitch 24\nAgain';
@@ -68,4 +71,41 @@ test('leaves text unchanged for collapsed and invalid selection offsets', () => 
   for (const [start, end] of [[0, 0], [2, 1], [-1, 3], [0, 4], [0.5, 2], [0, NaN]]) {
     assert.equal(styleSelectedText('ABC', { start, end }, BOLD_MAP), 'ABC');
   }
+});
+
+test('plain text conversion preserves ordinary digits, letters, and punctuation', () => {
+  const printableAscii = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('');
+  assert.equal(toPlainText(printableAscii, noCleaning), printableAscii);
+  const defaults = { ...noCleaning, removeMarks: true, normalizeWhitespace: true };
+  assert.equal(toPlainText('0123456789', defaults), '0123456789');
+  assert.equal(toPlainText('Fox Quiz 26', defaults), 'Fox Quiz 26');
+  assert.equal(toPlainText('b/d/p/q (x) [Q], 6 vs. 9!', defaults), 'b/d/p/q (x) [Q], 6 vs. 9!');
+});
+
+test('plain text conversion only removes real accents when asked', () => {
+  const letters = 'ǫ o\u0328 żółć';
+  assert.equal(toPlainText(letters, noCleaning), letters);
+  assert.equal(toPlainText(letters, { ...noCleaning, removeMarks: true }), 'o o zołc');
+});
+
+test('plain text conversion does not reinterpret mirrored and rotated letters', () => {
+  const letters = 'ɐƖǝɒᴉ';
+  assert.equal(toPlainText(letters, noCleaning), letters);
+});
+
+test('plain text conversion unwraps mathematical letters and digits before cleaning marks', () => {
+  const styled = BOLD_MAP.F + '\u0332' + BOLD_MAP['6'] + '\u0336' + BOLD_MAP['9'];
+  assert.equal(toPlainText(styled, noCleaning), 'F\u03326\u03369');
+  assert.equal(toPlainText(styled, { ...noCleaning, removeMarks: true }), 'F69');
+});
+
+test('plain text conversion supports enclosed, fullwidth, raised, lowered, and small capital forms', () => {
+  assert.equal(toPlainText('Ⓐｚᵗₓ🅟🅰⒝⑦ ɢꞯ', noCleaning), 'AztxPAB7 GQ');
+});
+
+test('plain text conversion preserves symbols and spacing until asked to tidy them', () => {
+  const styled = '\u00a0 𝑨\u0332\u2009\u2009B★  \n \n\n\n🎨 C \u3000';
+  assert.equal(toPlainText(styled, noCleaning), '\u00a0 A\u0332\u2009\u2009B★  \n \n\n\n🎨 C \u3000');
+  assert.equal(toPlainText(styled, { removeMarks: true, removeSymbols: true, normalizeWhitespace: true }),
+    'A B\n\nC');
 });

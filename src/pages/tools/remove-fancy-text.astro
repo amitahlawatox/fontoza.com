@@ -69,7 +69,7 @@ const schema = webPageSchema({
           Unicode contains thousands of scripts and symbols. A character may be a real letter in another language rather than decorative text, so no automatic cleaner can safely guess every intention. Review the result before publishing it, especially for names, multilingual text, mathematics, or code.
         </p>
         <p class="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
-          If a character has no reliable plain equivalent, the converter keeps it. It does not translate languages, correct spelling, or recover letter case that a one-case alphabet has already lost.
+          This tool does not undo mirrored or upside-down writing or recover original letter case. It keeps characters without a reliable plain equivalent unless a cleaning option removes them. Turn off "Remove combining marks" to keep accents.
         </p>
       </aside>
     </section>
