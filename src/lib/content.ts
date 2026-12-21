@@ -319,55 +319,32 @@ Technical note: because the combining character attaches to individual character
 
   {
     styleId: 'small-caps',
-    longDescription: `Small capitals are an elegant typographic device where text appears in uppercase letterforms but at the height of lowercase letters. In traditional typography, small caps were cut as separate typeface variants — smaller versions of the full capitals. In Unicode, they exist as phonetic and linguistic characters from the IPA (International Phonetic Alphabet) and related blocks.
+    metaDescription: 'Convert text to copyable Unicode small caps. Preview how the generator treats uppercase and lowercase letters, Q, X, and digits.',
+    intro: 'Turn A–Z and a–z into the same small-caps look using copyable Unicode characters. Numbers stay as typed.',
+    quickAnswer: {
+      heading: 'What changes in Small Caps?',
+      text: 'Try Fox Quiz 26 in the generator below. Q becomes the lookalike ǫ, x stays a plain x, and 26 stays unchanged.',
+      exampleText: 'Fox Quiz 26',
+    },
+    longDescription: `In typography, small caps use capital letter shapes at roughly the height of lowercase letters. This generator substitutes Unicode characters to approximate that appearance. For example, ᴀ comes from Phonetic Extensions, ʙ from IPA Extensions, and ꜰ and ꜱ from Latin Extended-D.
 
-The small caps characters used on this site come from several Unicode blocks: ᴀ (U+1D00), ʙ (U+0299), ᴄ (U+1D04), and others scattered through the Phonetic Extensions and Spacing Modifier Letters blocks. Together they cover all 26 letters, though some (like X) lack a true small-cap equivalent and use the closest available character.
-
-Why use small caps on social media? The effect is distinctly professional and literary. Small caps have deep roots in book typography — they appear in running heads, chapter titles, author names, and sidebar callouts in well-designed books. Using small caps in a social media bio signals design awareness and typographic taste. It says: "I care about how this looks."
-
-The effect is particularly powerful in professional and creative contexts: writers, designers, academics, photographers, architects, and brands who want a refined, understated visual identity find small caps ideal. It is versatile enough to feel at home in both corporate and artistic contexts.
-
-Instagram bios in small caps have an interesting visual quality: they are all caps in shape (which communicates confidence) but regular-height (which avoids the aggressive shouting quality of actual all-caps). This makes small caps ideal for displaying your name, title, or niche descriptor with authority without aggression.
-
-TikTok creators in professional or educational niches (finance, legal, medical, academic) often use small caps in their bios to signal expertise without looking flashy. The restraint of small caps communicates maturity.
-
-Twitter display names in small caps are immediately recognizable as thoughtfully designed — few accounts bother with small caps because they are less well-known than bold or italic styles, so using them creates distinctiveness by virtue of rarity.
-
-Discord server operators use small caps for role names and channel categories because the style creates visual separation from regular user-generated content, suggesting administrative structure and intentional organization.
-
-One practical note: because the small caps characters come from phonetic and linguistic Unicode blocks rather than a dedicated small-caps block, the letterforms are not a perfect match for a properly designed small-caps typeface. The "s" maps to ꜱ (U+A731), the "f" maps to ꜰ (U+A730), and some letters use phonetic characters that are slightly different from what a typographer might choose. Despite this, the overall visual effect reads clearly as small caps for most viewers.`,
+Uppercase and lowercase inputs produce the same output, so Fox and FOX both become ꜰᴏx. Digits, punctuation, and emoji stay as typed. Use the look for short decorative text, and keep important names, links, and instructions in ordinary letters so they are easier to read and find.`,
     faqs: [
       {
-        question: 'What are small caps?',
-        answer: 'Small caps are uppercase letterforms reduced to the height of lowercase letters. They create a distinctive typographic effect that reads as confident and professional without the aggressive quality of full all-caps text.',
+        question: 'Why do Q and X look different?',
+        answer: 'Both Q and q become ǫ (U+01EB), a lowercase o with an ogonek, not the separate Unicode small-cap Q ꞯ (U+A7AF). Both X and x become ordinary lowercase x. Use plain text when preserving the exact spelling or case matters.',
       },
       {
-        question: 'Where do the small caps characters come from?',
-        answer: 'The small caps characters on this site come from IPA (International Phonetic Alphabet), Phonetic Extensions, and Spacing Modifier Letters Unicode blocks. These characters were designed for linguistic notation but visually serve as small capital letterforms.',
+        question: 'Are these the same as small caps in a text editor?',
+        answer: 'No. If your editor supports small-caps formatting, it can draw the original characters in a different shape without replacing them. This generator replaces characters to create a similar look in plain-text fields that accept them.',
       },
       {
-        question: 'Are all letters available as small caps?',
-        answer: 'All 26 letters have a small caps approximation. Some use very close equivalents (like ᴀ for A), while others (like X, which maps to a lowercase x) are less precise. The overall visual effect reads as small caps even with these variations.',
+        question: 'Do accented letters change?',
+        answer: 'A single-character accented letter such as é stays unchanged. If the same accent is stored separately, the base letter changes and the accent mark is kept.',
       },
       {
-        question: 'Does small caps work in Instagram bio?',
-        answer: 'Yes. All the Unicode phonetic characters used for small caps render correctly on Instagram. The effect is clear and distinctive in bios and captions.',
-      },
-      {
-        question: 'What is the difference between small caps and regular all-caps?',
-        answer: 'Regular all-caps types every letter as a full-height capital. Small caps display capitals at the height of lowercase letters. All-caps can feel like shouting; small caps feel refined and deliberate.',
-      },
-      {
-        question: 'Can I use small caps in a YouTube channel name?',
-        answer: 'Yes. YouTube channel names support Unicode. Small caps create a memorable, literary channel name that stands out from standard all-caps or regular names.',
-      },
-      {
-        question: 'Do small caps work on all phones?',
-        answer: 'Most modern smartphones display the phonetic Unicode characters used for small caps. Older devices may not render all of them correctly. The most reliable characters are the core IPA letters in the U+1D00-U+1D7F range.',
-      },
-      {
-        question: 'What aesthetic does small caps convey?',
-        answer: 'Small caps convey refinement, literary taste, and design awareness. They are associated with book typography, editorial design, academic writing, and luxury brands. They signal that the creator is thoughtful about how their text looks.',
+        question: 'Will the text look the same after pasting?',
+        answer: 'Not always. Fonts on different devices can draw the characters differently or show boxes, and some fields may reject them. Check the result in the exact field you plan to use.',
       },
     ],
   },
