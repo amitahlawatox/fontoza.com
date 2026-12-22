@@ -68,9 +68,9 @@ export const PLATFORMS: PlatformDefinition[] = [
     id: 'discord-font-generator',
     platform: 'discord',
     name: 'Discord Font Generator',
-    description: 'Unicode font styles that work in Discord messages, usernames, and server bios.',
+    description: 'Preview copyable Unicode text for Discord display names and profiles.',
     longDescription:
-      'Discord supports both Markdown formatting and full Unicode rendering. This means you get the benefit of Discord\'s own bold, italic, and strikethrough Markdown, plus the full range of Unicode mathematical and symbol characters. Unicode styles like Gothic, Double-Struck, Circled, and Monospace create visual variety that Markdown alone cannot achieve. Zalgo text is particularly popular in Discord for creative, horror-themed, or troll contexts.',
+      'Preview and copy styled Unicode for a Discord display name or profile. For bold words in a chat message, use Discord’s built-in formatting instead: type two asterisks on each side of the words. The guide below shows when to use each approach.',
     supportedStyleIds: [
       'cursive-font', 'bold-text', 'italic-font', 'bold-italic-font', 'gothic-font',
       'bold-cursive-font', 'strikethrough-text', 'underline-text', 'double-underline-text',
@@ -79,15 +79,7 @@ export const PLATFORMS: PlatformDefinition[] = [
       'zalgo-heavy', 'bold-gothic-font', 'sans-serif-font', 'sans-bold', 'sans-italic',
       'sans-bold-italic', 'wavy-text', 'upside-down-text', 'mirrored-text',
     ],
-    usageTips: [
-      'Paste Unicode text directly into any Discord message, username, or bio field.',
-      'Combine Unicode styles with Discord Markdown: **𝒃𝒐𝒍𝒅 𝒄𝒖𝒓𝒔𝒊𝒗𝒆** is both Markdown bold AND Unicode italic.',
-      'Zalgo text works best for bot names, server introductions with horror themes, or joke channels.',
-      'Monospace Unicode text is a great alternative to Discord code blocks for aesthetic purposes.',
-      'Server names and channel names also accept Unicode — great for themed servers.',
-      'Some Unicode characters may not render on older desktop clients — test first.',
-      'Gothic (Fraktur) text is popular in aesthetic Discord servers and roleplay communities.',
-    ],
+    usageTips: [],
     icon: '🎮',
   },
   {

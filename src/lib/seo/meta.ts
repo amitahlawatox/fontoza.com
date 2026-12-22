@@ -131,7 +131,7 @@ const PLATFORM_META_OVERRIDES: Record<string, { title: string; description: stri
   'discord-font-generator': {
     title: 'Discord Font Generator — Unicode Styles | Fontoza',
     description:
-      'Generate Unicode text fonts for Discord messages, usernames, and server bios. Gothic, Zalgo, monospace, and more — copy and paste into Discord free.',
+      'Preview and copy Unicode styles for Discord display names and profiles. Learn how to bold Discord chat messages with Markdown and what works in each field.',
   },
   'twitter-font-generator': {
     title: 'Twitter / X Font Generator — Copy Paste Fonts | Fontoza',

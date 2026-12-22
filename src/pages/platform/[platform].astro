@@ -61,8 +61,22 @@ const serializedStyles = platformStyles.map((style) => ({
 }));
 
 const meta = generatePlatformMeta(platform);
+const isDiscord = platform.id === 'discord-font-generator';
 
-const faqs = [
+const faqs = isDiscord ? [
+  {
+    question: 'Can I use fancy letters in my Discord username?',
+    answer: 'Use styled characters in your display name, not your unique @username. Discord usernames use lowercase a–z, digits, periods and underscores, subject to Discord’s other username rules.',
+  },
+  {
+    question: 'Why are the asterisks showing in my Discord message?',
+    answer: 'In normal chat, type two asterisks immediately before and after the words you want to bold. If the example is inside backticks, Discord shows it as code instead of formatting it as bold.',
+  },
+  {
+    question: 'Why do my styled letters show up as boxes?',
+    answer: 'The device or app may lack a font that can draw those characters. Try a shorter sample or use regular letters. Copying the text again will not add missing glyphs to another device.',
+  },
+] : [
   {
     question: `How do I use fancy fonts on ${platform.platform}?`,
     answer: `Generate your text on Fontoza, click the copy button, then open ${platform.platform} and paste the text into your bio, caption, or message field. The Unicode characters render correctly without any special settings.`,
@@ -116,6 +130,9 @@ const schemaList = [
 
     <p class="mb-8 max-w-2xl text-base text-[var(--color-text-muted)]">
       {platform.longDescription}
+      {isDiscord && (
+        <> <a href="#discord-bold" class="font-semibold text-[var(--color-text)] underline">See the chat and profile examples</a>.</>
+      )}
     </p>
 
     <!-- FontConverter filtered to this platform's styles -->
@@ -124,6 +141,36 @@ const schemaList = [
     <div class="mt-10">
       <AdSlot slot="mid" />
     </div>
+
+    {isDiscord && (
+      <section aria-labelledby="discord-bold" class="mt-12 space-y-5">
+        <h2 id="discord-bold" class="scroll-mt-24 text-xl font-bold text-[var(--color-text)]">How to make bold text in Discord</h2>
+        <div class="space-y-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
+          <h3 class="font-semibold text-[var(--color-text)]">Chat message or direct message</h3>
+          <p>
+            For a raid reminder, type <code>**Raid at 8 PM** — meet in voice</code> in the message box.
+            When you send it, <strong>Raid at 8 PM</strong> is bold and the rest of the message stays ordinary.
+            You do not need a generator for this. Use
+            <a class="font-semibold text-[var(--color-text)] underline" href="https://support.discord.com/hc/en-us/articles/210298617-Markdown-Text-101-Chat-Formatting-Bold-Italic-Underline">Discord’s formatting guide</a>
+            for other chat styles.
+          </p>
+          <h3 class="font-semibold text-[var(--color-text)]">Display name or About Me</h3>
+          <p>
+            If you want a decorative display name, try a short sample: <code>Night Owl</code> becomes <code>𝐍𝐢𝐠𝐡𝐭 𝐎𝐰𝐥</code> in the
+            <a class="font-semibold text-[var(--color-text)] underline" href="/fonts/bold-text/">Bold Text tool</a>.
+            Paste the styled letters into the Display Name field and preview them before saving. Do not paste
+            them into your unique <code>@username</code>; that field follows
+            <a class="font-semibold text-[var(--color-text)] underline" href="https://support.discord.com/hc/en-us/articles/12620128861463-New-Usernames-Display-Names">Discord’s username rules</a>.
+          </p>
+          <p>
+            Discord’s <a class="font-semibold text-[var(--color-text)] underline" href="https://support.discord.com/hc/en-us/articles/4403147417623-Custom-Profiles">About Me profile field</a>
+            accepts Markdown and Unicode. Use the Profile Preview to check your result. Keep important details,
+            such as times, rules or a name people need to search for, in ordinary letters; decorative characters
+            can be harder to read, search for or pronounce with a screen reader.
+          </p>
+        </div>
+      </section>
+    )}
 
     <!-- Platform Usage Tips -->
     {platform.usageTips.length > 0 && (
