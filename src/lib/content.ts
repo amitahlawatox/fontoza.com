@@ -468,55 +468,25 @@ One consideration: upside-down text is harder to read than standard text, especi
 
   {
     styleId: 'vaporwave-text',
-    longDescription: `Vaporwave text is one of the most recognizable visual aesthetics of the internet age. The defining characteristics — wide spacing between characters, fullwidth Latin letters, pastel colors, and 80s-90s imagery — emerged from the Vaporwave music genre around 2011-2012 and have since spread throughout internet culture, social media aesthetics, and design.
+    intro: 'Create wide, spaced Unicode text for a short title, label, or caption. The extra spaces are part of the text you copy.',
+    examples: [
+      { label: 'Input: FM 26!', text: 'FM 26!', useCase: 'The letters and digits become fullwidth, the exclamation mark stays as typed, and the gap before 26 gets wider.' },
+    ],
+    longDescription: `This generator converts A–Z, a–z, and 0–9 to their fullwidth Unicode forms and keeps their letter case. Punctuation is not replaced. The generator also changes ordinary spaces to ideographic spaces (U+3000) and inserts one more between every pair of neighboring Unicode code points. These are real spaces, not a font or letter-spacing setting.
 
-The core typographic element of vaporwave text is the use of Unicode Fullwidth characters (from the Halfwidth and Fullwidth Forms block, U+FF01 to U+FF60 and U+FFE0 to U+FFE6) combined with wide spacing. Fullwidth characters are double-width characters originally designed for East Asian typography, where characters occupy a square grid rather than the variable-width grid of Latin text. When you replace standard Latin letters with fullwidth equivalents, each character takes up roughly twice the horizontal space, creating the characteristic stretched appearance of vaporwave text.
-
-The vaporwave text generator on this site maps to fullwidth characters AND adds fullwidth space (　, U+3000) between each character, creating the maximally spaced aesthetic that defines the style. The result is text that reads slowly, demands attention, and creates a sense of nostalgic digital space.
-
-Why is vaporwave text so popular on Instagram and TikTok? Because it is instantly legible as an aesthetic signal — anyone familiar with internet culture immediately recognizes vaporwave typography and understands the aesthetic territory. For creators whose content aligns with lo-fi music, pastel aesthetics, retro gaming, synthesizer music, or ironic nostalgic content, vaporwave text is a natural fit.
-
-TikTok's soft aesthetic communities make heavy use of vaporwave and fullwidth text. Creators who post about self-care, aesthetics, ASMR, lo-fi study sessions, and similar content use vaporwave text in their bios and captions as a visual marker of aesthetic community membership.
-
-Twitter aesthetic accounts use vaporwave text in display names and occasional posts. The wide spacing makes vaporwave text look distinctive even at small sizes in a tweet timeline.
-
-Discord servers themed around lo-fi music, chill communities, and aesthetic spaces regularly use fullwidth and vaporwave text for server names, channel names, and welcome messages. The spaced-out text creates visual breathing room that fits the relaxed community vibe.
-
-The fullwidth text variant (without the extra character spacing) is slightly different from the full vaporwave style and is also available on this site. Both use the same fullwidth character set; the vaporwave version adds inter-character spacing.
-
-One practical consideration: vaporwave text takes up more horizontal space than regular text. In Twitter, each fullwidth character may count as 2 characters. In Instagram bios, a vaporwave-spaced sentence may not fit within the 150-character visual width. Use vaporwave text for short phrases rather than long sentences to maintain readability and fit within platform limits.`,
+Use this effect for short decorative text. Keep links, usernames, and code in ordinary text because these substitutions and spaces change what you paste. Add emoji after converting the surrounding words: some emoji are sequences that can split when spaces are inserted within them.`,
     faqs: [
       {
-        question: 'What makes text look like vaporwave?',
-        answer: 'Vaporwave text uses Unicode fullwidth Latin characters (double-width versions of regular letters) combined with wide character spacing. This creates the stretched, spaced-out appearance associated with the vaporwave aesthetic that emerged around 2011-2012.',
+        question: 'Why is the gap between words wider?',
+        answer: 'An ordinary space becomes one ideographic space, and the generator inserts another on each side when it separates the surrounding characters. That gives the single word space in FM 26! three consecutive ideographic spaces in the output.',
       },
       {
         question: 'What is the difference between vaporwave and fullwidth text?',
-        answer: 'Both use the same Unicode fullwidth characters. Vaporwave text additionally places a fullwidth space (　) between every character, creating extra-wide spacing. Fullwidth text without the spacing is slightly more compact but still looks wider than regular text.',
+        answer: 'Both tools widen the same letters, digits, and ordinary spaces. Fullwidth Text does not insert extra spaces between characters, so it is the more compact choice.',
       },
       {
-        question: 'Does vaporwave text work on Instagram?',
-        answer: 'Yes. The fullwidth Unicode characters and fullwidth spaces render correctly on Instagram in bios, captions, and comments. The vaporwave aesthetic looks particularly good in a single-line bio or a short tagline.',
-      },
-      {
-        question: 'Why does vaporwave text have so much space between letters?',
-        answer: 'The extra spacing comes from two sources: fullwidth characters are approximately twice as wide as normal Latin characters, AND the generator adds a fullwidth ideographic space (three times wider than a regular space) between each character. Together, these produce the maximally spaced vaporwave appearance.',
-      },
-      {
-        question: 'Does vaporwave text count as more characters on Twitter?',
-        answer: 'Yes. Fullwidth characters are in the Basic Multilingual Plane but are counted by Twitter as wide characters. The extra spaces also count as characters. Vaporwave text can use 3-4x as many characters as the equivalent regular text.',
-      },
-      {
-        question: 'What content niches use vaporwave text?',
-        answer: 'Vaporwave text is associated with lo-fi music, soft aesthetics, retro gaming, synthesizer/electronic music, pastel art, ASMR content, self-care communities, and ironic nostalgia content. Any creator whose work fits these aesthetics can use vaporwave text to signal community membership.',
-      },
-      {
-        question: 'Can vaporwave text be combined with other styles?',
-        answer: 'Yes. The Vaporwave Cursive variant on this site applies wide spacing to cursive script characters for a dreamy, romantic version of the vaporwave aesthetic. You can also apply decorators (hearts, stars) around vaporwave text.',
-      },
-      {
-        question: 'Does vaporwave text work on Discord?',
-        answer: 'Yes. Discord renders fullwidth characters and ideographic spaces correctly. Vaporwave text in Discord server names and channel names creates a very distinctive aesthetic.',
+        question: 'Will the result fit where I paste it?',
+        answer: 'The spaces add to the text length. The six Unicode code points in FM 26! become eleven, including the added spaces. Apps can count, wrap, or display the result differently, so check the preview and length in the exact field before sharing.',
       },
     ],
   },
