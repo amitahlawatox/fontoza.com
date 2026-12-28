@@ -14,9 +14,9 @@ export const PLATFORMS: PlatformDefinition[] = [
     id: 'instagram-font-generator',
     platform: 'instagram',
     name: 'Instagram Font Generator',
-    description: 'Create fancy Unicode fonts for Instagram bios, captions, and stories.',
+    description: 'Preview copyable Unicode text for Instagram bios and captions.',
     longDescription:
-      'Instagram does not support custom fonts through its interface, but it fully renders any Unicode character you paste into it. That means you can use Mathematical Script, Bold, Gothic, Fullwidth, and dozens of other Unicode-based "fonts" in your bio, captions, comments, and even your display name. These characters look exactly the same for all viewers because they are standard Unicode — not images or custom fonts.',
+      'Try a few styles, then copy a short phrase for your Instagram bio or caption. This tool copies different Unicode characters; it does not change the font inside Instagram. Preview the phrase after pasting because the same characters can look different on another device.',
     supportedStyleIds: [
       'cursive-font', 'bold-text', 'italic-font', 'bold-italic-font', 'gothic-font',
       'bold-cursive-font', 'strikethrough-text', 'underline-text', 'double-underline-text',
@@ -26,16 +26,7 @@ export const PLATFORMS: PlatformDefinition[] = [
       'flowers-text', 'crown-text', 'bold-gothic-font', 'sans-serif-font', 'monospace-font',
       'bold-underline-text', 'italic-strikethrough', 'bold-strikethrough', 'cursive-underline',
     ],
-    usageTips: [
-      'Copy your generated text and open Instagram on your phone or desktop.',
-      'Go to your profile and tap "Edit Profile" to update your bio.',
-      'Paste the Unicode text directly into the bio or name field.',
-      'For captions, paste directly when writing a new post or story.',
-      'Keep your bio under 150 characters — fancy characters still count as one character each.',
-      'Mix styles for maximum impact: bold for your name, cursive for your tagline.',
-      'Test how it looks by previewing before saving — some older devices may show squares for rare characters.',
-      'Circled and geometric styles work especially well for bullet points in bios.',
-    ],
+    usageTips: [],
     icon: '📸',
   },
   {
