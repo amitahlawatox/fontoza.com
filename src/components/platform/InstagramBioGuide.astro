@@ -1,0 +1,44 @@
+---
+import { ITALIC_MAP, transform } from '../../lib/unicode';
+
+const italicExample = transform('Friday finds', ITALIC_MAP);
+---
+
+<section aria-labelledby="instagram-bio-guide" class="mt-12 space-y-5">
+  <h2 id="instagram-bio-guide" class="scroll-mt-24 text-xl font-bold text-[var(--color-text)]">
+    How to use Instagram bio fonts and italic text
+  </h2>
+  <div class="space-y-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
+    <h3 class="font-semibold text-[var(--color-text)]">Style one line of your bio</h3>
+    <p>
+      Try styling a short line like “Weekend printmaker,” while leaving your name and details such as
+      “Portrait commissions open” in ordinary letters. This keeps the useful parts easy to read.
+    </p>
+    <ol class="list-decimal space-y-2 pl-5">
+      <li>Type only the line you want to style in the generator and copy the result you like.</li>
+      <li>Open your profile and choose <strong>Edit profile</strong>, then <strong>Bio</strong>. Paste the line alongside your plain text.</li>
+      <li>
+        Check the entire bio before saving. <a class="font-semibold text-[var(--color-text)] underline" href="https://srt.facebook.com/help/instagram/728994388226960/">Instagram’s bio help</a>
+        lists a 150-character limit. Use the actual Bio field to check whether your pasted text fits, rather than assuming every visible letter counts the same way.
+      </li>
+    </ol>
+    <p>
+      Keep your website address unchanged and add it in the profile’s
+      <a class="font-semibold text-[var(--color-text)] underline" href="https://srt.facebook.com/help/instagram/362497417173378/?cms_platform=android-app">Links section</a>,
+      not in the generator.
+    </p>
+    <h3 class="font-semibold text-[var(--color-text)]">Italicize a phrase in a caption</h3>
+    <p>
+      Type “Friday finds” and copy the <strong>Italic Font</strong> result, then paste only that phrase
+      into an otherwise plain caption. Leave hashtags, mentions, dates, and instructions in ordinary text.
+    </p>
+    <p class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 text-[var(--color-text)] [overflow-wrap:anywhere]">
+      <strong>Example:</strong> <span aria-hidden="true">{italicExample}</span><span class="sr-only">Friday finds</span>
+      — new prints are in the shop.
+    </p>
+    <p>
+      To style one part of a longer draft without retyping it, use <a class="font-semibold text-[var(--color-text)] underline" href="/tools/font-mixer/">Font Mixer</a>
+      and select only the words you want to change. If the pasted phrase is hard to read or appears as boxes, switch it back to ordinary letters.
+    </p>
+  </div>
+</section>

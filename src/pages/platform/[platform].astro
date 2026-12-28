@@ -4,6 +4,7 @@ import Header from '../../components/layout/Header.astro';
 import Footer from '../../components/layout/Footer.astro';
 import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
 import AdSlot from '../../components/ads/AdSlot.astro';
+import InstagramBioGuide from '../../components/platform/InstagramBioGuide.astro';
 import FontConverter from '../../components/tool/FontConverter';
 import { PLATFORMS } from '../../lib/platforms';
 import { STYLES } from '../../lib/registry';
@@ -62,6 +63,7 @@ const serializedStyles = platformStyles.map((style) => ({
 
 const meta = generatePlatformMeta(platform);
 const isDiscord = platform.id === 'discord-font-generator';
+const isInstagram = platform.id === 'instagram-font-generator';
 
 const faqs = isDiscord ? [
   {
@@ -75,6 +77,19 @@ const faqs = isDiscord ? [
   {
     question: 'Why do my styled letters show up as boxes?',
     answer: 'The device or app may lack a font that can draw those characters. Try a shorter sample or use regular letters. Copying the text again will not add missing glyphs to another device.',
+  },
+] : isInstagram ? [
+  {
+    question: 'Will copying italic text change my Instagram font?',
+    answer: 'No. The generator copies lookalike Unicode letters, not a font setting. Readers may see different shapes or boxes depending on their device. Keep an ordinary-text version of anything important.',
+  },
+  {
+    question: 'Why does a styled bio look too long after pasting?',
+    answer: 'Some styles add spaces or marks, and letters can take up different amounts of room on screen. Check the Bio field’s length limit and check the way the saved bio wraps on a phone. Shorten the styled phrase if either is a problem.',
+  },
+  {
+    question: 'Should I style an Instagram mention or hashtag?',
+    answer: 'Keep the spelling of mentions and hashtags unchanged. Styling replaces some characters, so the result is not the same tag or account name. Style the surrounding words instead.',
   },
 ] : [
   {
@@ -133,6 +148,9 @@ const schemaList = [
       {isDiscord && (
         <> <a href="#discord-bold" class="font-semibold text-[var(--color-text)] underline">See the chat and profile examples</a>.</>
       )}
+      {isInstagram && (
+        <> <a href="#instagram-bio-guide" class="font-semibold text-[var(--color-text)] underline">See the bio and italic caption examples</a>.</>
+      )}
     </p>
 
     <!-- FontConverter filtered to this platform's styles -->
@@ -141,6 +159,8 @@ const schemaList = [
     <div class="mt-10">
       <AdSlot slot="mid" />
     </div>
+
+    {isInstagram && <InstagramBioGuide />}
 
     {isDiscord && (
       <section aria-labelledby="discord-bold" class="mt-12 space-y-5">

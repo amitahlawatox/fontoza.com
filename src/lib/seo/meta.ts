@@ -121,7 +121,7 @@ const PLATFORM_META_OVERRIDES: Record<string, { title: string; description: stri
   'instagram-font-generator': {
     title: 'Instagram Font Generator — Fancy Bio Fonts | Fontoza',
     description:
-      'Generate Unicode text for an Instagram bio, captions, and stories. Preview cursive, bold, gothic, and other curated styles before copying. Free tool.',
+      'Preview and copy italic, cursive, and other Unicode styles for Instagram bios and captions. See what to style and what to leave as plain text.',
   },
   'tiktok-font-generator': {
     title: 'TikTok Font Generator — Fancy Bio Text | Fontoza',
