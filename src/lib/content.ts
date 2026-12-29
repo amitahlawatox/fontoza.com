@@ -538,35 +538,26 @@ The digits are not included in the Mathematical Bold Script block and pass throu
 
   {
     styleId: 'monospace-font',
-    longDescription: `Monospace text uses the Unicode Mathematical Monospace block (U+1D670 through U+1D6A3 for letters, U+1D7F6 through U+1D7FF for digits), which provides fixed-width versions of every letter and number. Each character in monospace occupies the same horizontal space, replicating the appearance of typewriter output or code editor fonts.
+    metaDescription: 'Create copyable typewriter-style Unicode text for short labels and captions. Letters and digits change, but alignment depends on the receiving font.',
+    intro: 'Turn A–Z, a–z, and 0–9 into copyable typewriter-style Unicode. Spaces and punctuation stay as typed.',
+    examples: [
+      { label: 'Input: Build v2.6 | OK!', text: 'Build v2.6 | OK!', useCase: 'The letters and digits change. The spaces, period, pipe, and exclamation mark stay as typed.' },
+    ],
+    longDescription: `This generator replaces supported letters and digits with lookalikes from Unicode’s Mathematical Alphanumeric Symbols block. Unicode encoded these characters for mathematical notation, not as a way to change the font of ordinary text. The generator gives short labels a typewriter look, but you copy different characters, not a font setting.
 
-The cultural associations of monospace text are powerful: typewriters, terminals, code, 1980s computing, tech aesthetics, and the "hacker" visual language of movies and media. For content creators in technology, coding, retro gaming, cyberpunk aesthetics, and data science, monospace text signals authenticity within those communities.
-
-Discord users in programming servers frequently use monospace Unicode in display names and bio text to signal developer identity. Discord also has native code formatting (backticks for inline code), but Unicode monospace creates a different visual effect that persists outside of Discord's rendering context.
-
-Instagram bio for developers, data scientists, and tech creators looks immediately distinctive with monospace Unicode. A bio like "𝚏𝚞𝚕𝚕-𝚜𝚝𝚊𝚌𝚔 𝚍𝚎𝚟 | 𝟸𝟶+ 𝙼𝙻 𝚙𝚛𝚘𝚓𝚎𝚌𝚝𝚜" reads as authentic to technical audiences.
-
-Monospace digits (𝟶–𝟿) are included and render in the same fixed-width style as the letters, making monospace one of the few styles where numbers look as distinctive as the alphabetic characters.`,
+Use the output for decoration, not for text that must line up. The receiving app can draw the substituted characters and the unchanged spaces and punctuation with different widths. Keep important names, links, and instructions in ordinary text so they are easier to read and find.`,
     faqs: [
       {
-        question: 'What is Unicode monospace text?',
-        answer: 'Unicode monospace text uses the Mathematical Monospace block — characters that are all equal width, replicating the look of typewriter or code editor fonts.',
+        question: 'Should I use this for code or aligned columns?',
+        answer: 'No. Leave the original text unchanged and use a real monospace font or a native code block where supported. Those options change how your text is displayed; this tool changes the letters and digits themselves.',
       },
       {
-        question: 'Does monospace work in Instagram bios?',
-        answer: 'Yes. Monospace Unicode characters render correctly on Instagram and create a distinctive tech-aesthetic look in bios and captions.',
+        question: 'Which characters stay unchanged?',
+        answer: 'Spaces, tabs, line breaks, punctuation, and letters outside A–Z and a–z stay as typed. For example, é stays as it is when it is a single character. If the accent is stored separately, the base e changes and the accent mark stays.',
       },
       {
-        question: 'Are digits included in monospace?',
-        answer: 'Yes. Digits 0–9 have monospace equivalents (𝟶–𝟿) and render in the same fixed-width style as the letters.',
-      },
-      {
-        question: 'What is monospace text best used for?',
-        answer: 'Monospace works best for tech, coding, developer, data science, cyberpunk, and retro computing aesthetics. It signals technical identity instantly.',
-      },
-      {
-        question: 'Is monospace good for Discord?',
-        answer: 'Yes — Discord display names, bios, and server names all support Unicode monospace. It complements Discord\'s native code formatting.',
+        question: 'Will everyone see the same result?',
+        answer: 'Not necessarily. The receiving app and device determine how the characters look, and some fields may reject them. Screen readers may handle them differently from ordinary letters. Test a short sample in the exact field before sharing.',
       },
     ],
   },
