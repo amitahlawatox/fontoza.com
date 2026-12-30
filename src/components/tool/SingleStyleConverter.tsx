@@ -3,6 +3,7 @@ import TextInput from './TextInput';
 import CopyButton from './CopyButton';
 import TextControls from './TextControls';
 import { applyStyle } from './utils/transform';
+import { mirrorText } from '../../lib/unicode/mirror-text';
 
 interface Props {
   styleId: string;
@@ -16,6 +17,7 @@ const STORAGE_KEY = 'fontoza_input';
 const RECENT_KEY = 'fontoza_recent_styles';
 
 export default function SingleStyleConverter({ styleId, styleName, map, decorator, example }: Props) {
+  const isMirrored = styleId === 'mirrored-text';
   const [fontSize, setFontSize] = useState(30);
   const [inputText, setInputText] = useState(example);
 
@@ -41,8 +43,8 @@ export default function SingleStyleConverter({ styleId, styleName, map, decorato
   };
 
   const outputText = useMemo(
-    () => applyStyle(inputText, map, decorator),
-    [inputText, map, decorator],
+    () => isMirrored ? mirrorText(inputText, map) : applyStyle(inputText, map, decorator),
+    [inputText, map, decorator, isMirrored],
   );
 
   const outputCharCount = [...outputText].length;
@@ -99,7 +101,12 @@ export default function SingleStyleConverter({ styleId, styleName, map, decorato
           aria-label={`${styleName} output: ${outputText}`}
           aria-live="polite"
           className="unicode-preview mb-6 min-h-[60px] leading-relaxed text-[var(--color-text)]"
-          style={{ wordBreak: 'break-all', overflowWrap: 'anywhere', fontSize: `${fontSize}px` }}
+          style={{
+            wordBreak: 'break-all',
+            overflowWrap: 'anywhere',
+            fontSize: `${fontSize}px`,
+            ...(isMirrored ? { whiteSpace: 'pre-wrap' } : {}),
+          }}
         >
           {outputText || (
             <span className="text-base text-[var(--color-text-muted)] italic">

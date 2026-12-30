@@ -980,10 +980,16 @@ Combining marks depend on the receiving app and font, so line position and conti
 
   {
     styleId: 'mirrored-text',
-    longDescription: `Mirrored text flips each character horizontally using Unicode lookalike characters, then reverses the string, creating text that reads normally in a vertical mirror reflection. Less comprehensive than upside-down text (some characters like many vowels are symmetrical and look the same mirrored), but visually striking for letters with strong horizontal asymmetry. The reversal ensures that the text reads left-to-right when reflected.`,
+    metaDescription: 'Reverse each line and swap supported letters for Unicode lookalikes. Preview and copy a mirror-style effect without flipping an image.',
+    intro: 'Turn a short phrase into copyable mirror-style text. The generator reverses each line and swaps supported characters for Unicode lookalikes.',
+    examples: [
+      { label: 'Input: be3', text: 'be3', useCase: 'Plain reversal would give 3eb. Here, the order changes and 3, e, and b are also replaced with lookalikes.' },
+    ],
+    longDescription: `Use this effect for a short puzzle clue or decorative label. The generator changes the text itself rather than reflecting a picture of the original. Some letters and digits have no convincing match and stay as typed. Mixed writing directions and different fonts can make the pasted result look different from the preview.`,
     faqs: [
-      { question: 'How does mirrored text work?', answer: 'Each character is replaced with its horizontal mirror equivalent where one exists in Unicode, then the string is reversed. The result reads normally in a vertical mirror.' },
-      { question: 'Is mirrored text the same as upside-down?', answer: 'No — upside-down flips vertically, mirrored flips horizontally. Some characters look the same in both (like O and X), but most differ.' },
+      { question: 'Does this flip every character exactly?', answer: 'No. This is an approximation made from copyable characters. If you need an exact reflection, use a horizontal flip in an image or design editor instead.' },
+      { question: 'What happens to line breaks and emoji?', answer: 'The lines stay in the same order. The tool moves groups such as joined emoji and accented letters together instead of reversing their parts. On older browsers that cannot identify these groups, lines with non-ASCII characters are left unchanged.' },
+      { question: 'Is mirrored text the same as upside-down text?', answer: 'No. A mirror effect imitates a left-to-right reflection; an upside-down effect imitates turning the text around by half a turn. Keep anything a reader needs to find or follow, such as a name, link or instruction, in ordinary text.' },
     ],
   },
 
