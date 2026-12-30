@@ -3,9 +3,33 @@ import test from 'node:test';
 import { cleanLineBreaks, mixLineStyles, normalizeLineEndings, styleSelectedText } from '../src/lib/text-workbench.ts';
 import { applyStyle } from '../src/components/tool/utils/transform.ts';
 import { BOLD_MAP } from '../src/lib/unicode/maps/bold.ts';
+import { MIRRORED_MAP } from '../src/lib/unicode/maps/mirrored.ts';
+import { mirrorText } from '../src/lib/unicode/mirror-text.ts';
 import { toPlainText } from '../src/lib/unicode/plain-text.ts';
 
 const noCleaning = { removeMarks: false, removeSymbols: false, normalizeWhitespace: false };
+
+test('mirror effect reverses order and substitutes lookalikes', () => {
+  assert.equal(mirrorText('be3', MIRRORED_MAP), 'Ɛɘd');
+  assert.equal(mirrorText('[ab]', MIRRORED_MAP), '[dɒ]');
+  assert.equal(mirrorText('7 !', MIRRORED_MAP), '! 7');
+});
+
+test('mirror effect preserves all line breaks and line order', () => {
+  assert.equal(mirrorText('be3\r\n\n[ab]\r7 !\u2028be3\u2029', MIRRORED_MAP),
+    'Ɛɘd\r\n\n[dɒ]\r! 7\u2028Ɛɘd\u2029');
+});
+
+test('mirror effect moves accents, joined emoji, flags and keycaps as intact groups', () => {
+  for (const group of ['e\u0301', '👩‍💻', '🇬🇧', '3\uFE0F\u20E3', '👍🏽']) {
+    assert.equal(mirrorText(`b${group}3`, MIRRORED_MAP), `Ɛ${group}d`);
+  }
+});
+
+test('mirror fallback handles ASCII and preserves non-ASCII lines without a segmenter', () => {
+  assert.equal(mirrorText('be3\r\nb👩‍💻3\n[ab]\n', MIRRORED_MAP, null),
+    'Ɛɘd\r\nb👩‍💻3\n[dɒ]\n');
+});
 
 test('Zalgo intensities add only combining marks and preserve whitespace', () => {
   const original = 'Signal lost!\tGlitch 24\nAgain';
