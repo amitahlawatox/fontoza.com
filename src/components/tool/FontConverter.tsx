@@ -85,7 +85,7 @@ export default function FontConverter({ styles, showCreatorStudio = false }: Pro
         </Suspense>
       ) : (
         <section className="rounded-3xl border border-indigo-200/70 bg-gradient-to-br from-indigo-50/70 via-[var(--color-bg)] to-pink-50/60 p-5 dark:border-indigo-900/60 dark:from-indigo-950/30 dark:to-pink-950/20" aria-labelledby="creator-studio-preview-heading">
-          <p className="text-xs font-black uppercase tracking-[0.16em] text-indigo-500">Optional creative workspace</p>
+          <p className="text-xs font-black uppercase tracking-[0.16em] text-indigo-700 dark:text-indigo-300">Optional creative workspace</p>
           <h2 id="creator-studio-preview-heading" className="mt-1 text-xl font-black text-[var(--color-text)]">Creator Studio</h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">Build a profile preview or combine fonts with symbols when you need the extra controls.</p>
           <button

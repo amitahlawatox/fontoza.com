@@ -182,7 +182,7 @@ export default function StyleGrid({
     <section className="w-full space-y-4" aria-labelledby="font-browser-heading">
       <div className="flex items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-indigo-500">Font finder</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-indigo-700 dark:text-indigo-300">Font finder</p>
           <h2 id="font-browser-heading" className="mt-1 text-lg font-black text-[var(--color-text)]">
             Find your style
           </h2>
