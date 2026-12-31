@@ -4,6 +4,15 @@ body {
   font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
+/* Keep centred content in place if the scrollbar appears as the tool loads. */
+html.stable-layout {
+  scrollbar-gutter: stable;
+}
+
+.stable-layout body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
 /* ─── CSS custom properties (OUTSIDE any layer — guaranteed cascade) ─── */
 :root {
   --color-bg: #ffffff;
