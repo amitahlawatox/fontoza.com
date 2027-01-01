@@ -3,11 +3,29 @@ import test from 'node:test';
 import { cleanLineBreaks, mixLineStyles, normalizeLineEndings, styleSelectedText } from '../src/lib/text-workbench.ts';
 import { applyStyle } from '../src/components/tool/utils/transform.ts';
 import { BOLD_MAP } from '../src/lib/unicode/maps/bold.ts';
+import { BOLD_GOTHIC_MAP } from '../src/lib/unicode/maps/bold-gothic.ts';
 import { MIRRORED_MAP } from '../src/lib/unicode/maps/mirrored.ts';
+import { SQUARED_MAP } from '../src/lib/unicode/maps/squared.ts';
+import { SUBSCRIPT_MAP } from '../src/lib/unicode/maps/subscript.ts';
 import { mirrorText } from '../src/lib/unicode/mirror-text.ts';
 import { toPlainText } from '../src/lib/unicode/plain-text.ts';
+import { transform } from '../src/lib/unicode/transform.ts';
 
 const noCleaning = { removeMarks: false, removeSymbols: false, normalizeWhitespace: false };
+
+test('the font page examples agree with the interactive converters', () => {
+  for (const [input, map, expected] of [
+    ['Mod 7', SQUARED_MAP, '🄼🄾🄳 7'],
+    ['Aa 7!', BOLD_GOTHIC_MAP, '𝕬𝖆 7!'],
+    ['H2O', SUBSCRIPT_MAP, 'H₂O'],
+    ['Xn', SUBSCRIPT_MAP, 'Xₙ'],
+    ['Ca(OH)2', SUBSCRIPT_MAP, 'Cₐ(OH)₂'],
+    ['0123456789', SUBSCRIPT_MAP, '₀₁₂₃₄₅₆₇₈₉'],
+  ]) {
+    assert.equal(transform(input, map), expected);
+    assert.equal(applyStyle(input, map), expected);
+  }
+});
 
 test('mirror effect reverses order and substitutes lookalikes', () => {
   assert.equal(mirrorText('be3', MIRRORED_MAP), 'Ɛɘd');
