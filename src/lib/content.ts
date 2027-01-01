@@ -608,27 +608,21 @@ Discord servers use circled text for role names (Ⓜ𝗼𝗱𝗲𝗿𝗮𝘁𝗼
       { label: 'Music profile', text: 'Black Metal', useCase: 'Give a short genre or band label a blackletter identity.' },
       { label: 'Clan title', text: 'Shadow Order', useCase: 'Style a team or server name with heavier Fraktur forms.' },
     ],
-    longDescription: `Bold Gothic (Mathematical Bold Fraktur) takes the dramatic, medieval Fraktur letterforms and renders them with heavier strokes, making the blackletter aesthetic even more striking and readable. The characters come from the Mathematical Bold Fraktur block (U+1D56C through U+1D59F).
+    longDescription: `This tool replaces A–Z and a–z with the heavier Mathematical Bold Fraktur letters (U+1D56C–U+1D59F). For “Aa 7!” you get “𝕬𝖆 7!”: the capital and lowercase look different, and the number, space and punctuation stay as typed. This is a change to the characters, not a bold setting or a font download.
 
-The increased stroke weight compared to regular Gothic addresses one of the main criticisms of Fraktur text: that it can be hard to read at small sizes. Bold Gothic retains the medieval drama while being more legible in thumbnail-size text, making it better suited for social media contexts where text may appear very small on some devices.
-
-Instagram accounts in heavy metal, tattoo culture, streetwear, dark aesthetics, and Gothic/alternative communities find Bold Gothic more practical than regular Gothic for the same reason: it reads clearly even in a small phone display. A profile using Bold Gothic immediately communicates its aesthetic community without sacrificing legibility.
-
-Discord servers with dark fantasy, tabletop RPG, and metal music themes use Bold Gothic for server names and category headers. The heavier strokes make the Fraktur letterforms visible even in Discord's sidebar, which displays text at small sizes.
-
-TikTok accounts in alternative aesthetics, dark fantasy content, and historical reenactment use Bold Gothic in bios and overlaid on video thumbnails.`,
+Try the same short name in both Bold Gothic and the regular Gothic generator linked below. Bold Gothic has heavier strokes, but that does not always make it easier to read on a small screen. Use whichever result stays legible in the field you’re editing. Check a short sample first: some fields reject these letters and some devices show a missing-character box. Keep searchable names, handles and important information in ordinary text.`,
     faqs: [
       {
         question: 'How is bold gothic different from regular gothic?',
-        answer: 'Bold Gothic uses the Mathematical Bold Fraktur block, which has the same letterforms as regular Gothic (Mathematical Fraktur) but with heavier stroke weight. The result is more visually prominent and readable at smaller sizes.',
+        answer: 'The tools use different characters: for example, regular Gothic makes A into 𝔄, and Bold Gothic makes it 𝕬. The bold version usually has heavier strokes. Compare both in the destination app rather than assuming that heavier text will read better.',
       },
       {
         question: 'What is bold gothic text good for?',
-        answer: 'Bold Gothic is ideal for heavy metal, tattoo, Gothic, medieval, streetwear, and dark aesthetic content. The heavier weight makes it more practical than regular Gothic for small-size text in social media contexts.',
+        answer: 'It is best used as a short accent, such as a role label, a music genre or a display name. For long text or anything readers need to find by searching, use ordinary letters.',
       },
       {
         question: 'Does bold gothic work on Instagram?',
-        answer: 'Yes. All Bold Fraktur characters render correctly on Instagram. The heavier strokes make them more visible in bios and captions compared to regular Gothic.',
+        answer: 'Try a short sample in the exact field first. An app can handle bios, display names and usernames differently, and the reader’s device also affects rendering. Use ordinary letters for your @handle.',
       },
       {
         question: 'Are numbers included in bold gothic?',
@@ -902,14 +896,15 @@ This is a better fit for short energetic phrases than for body copy. Digits do n
     examples: [
       { label: 'Category label', text: 'GAMING', useCase: 'Create a structured all-caps tag with one box per letter.' },
       { label: 'Initials', text: 'MVP', useCase: 'Turn a compact abbreviation into a row of outlined tiles.' },
-      { label: 'Server role', text: 'MOD TEAM', useCase: 'Give a short community role a clear geometric style.' },
+      { label: 'Input: Mod 7', text: 'Mod 7', useCase: 'The lowercase letters turn into uppercase-looking boxes; the space and digit stay unchanged.' },
     ],
     longDescription: `Squared text maps Latin letters to the outlined characters in the Enclosed Alphanumeric Supplement. The Unicode set provides squared uppercase A-Z, so lowercase input is deliberately converted to the same uppercase-looking boxes. This is a character substitution, not a border applied by CSS, which means the boxes remain when the result is copied into a supported app.
 
 Use squared text for short labels, initials, category markers and role names where each character should look like a separate tile. It is less suitable for sentences because every letter has strong visual weight. The squared alphabet has no matching lowercase or digit series, so numbers and unsupported punctuation stay ordinary. Glyph shape and spacing can vary between devices; preview the final result in the field where you plan to use it.`,
     faqs: [
-      { question: 'Are lowercase letters available?', answer: 'The Squared Letters Unicode block only has uppercase forms. Both uppercase and lowercase input map to the squared uppercase characters.' },
-      { question: 'Does squared text include numbers?', answer: 'The squared letters block does not include digit variants. Numbers pass through as regular characters.' },
+      { question: 'Are lowercase letters available?', answer: 'The outlined squared A–Z series is in Unicode’s Enclosed Alphanumeric Supplement. It has no lowercase counterparts, so both A and a become 🄰.' },
+      { question: 'Does squared text include numbers?', answer: 'This generator only boxes A–Z and a–z; digits, punctuation, and spaces pass through unchanged. For enclosed numbers, try Circled Text in the related tools.' },
+      { question: 'What is the difference between squared and negative squared?', answer: 'Squared Text uses outlined boxes, such as 🄲. Negative Squared uses filled boxes, such as 🅲. If your app shows an empty placeholder instead, it may lack a glyph for that character; keep a plain-text copy.' },
       { question: 'Why does squared text copy and paste?', answer: 'Each box is part of the Unicode character itself. It is not an image or a visual border added by this website.' },
       { question: 'Where should I use boxed letters?', answer: 'They work best for short initials, headings, category tags and display names. Plain text is clearer for essential or searchable information.' },
     ],
@@ -971,10 +966,20 @@ Combining marks depend on the receiving app and font, so line position and conti
 
   {
     styleId: 'subscript-text',
-    longDescription: `Subscript text lowers characters below the text baseline using Unicode subscript characters from U+2080–U+2094. Complete subscript coverage exists for digits (₀–₉) and a subset of letters: a (ₐ), e (ₑ), o (ₒ), x (ₓ), h (ₕ), k (ₖ), l (ₗ), m (ₘ), n (ₙ), p (ₚ), s (ₛ), and t (ₜ). Other letters pass through as regular characters. Good for chemical formulas, math notation aesthetics, and unusual bio styling.`,
+    metaDescription: 'Copy Unicode subscripts for digits 0–9 and supported lowercase letters. Try H2O, CO2 and x2, and see which characters stay unchanged.',
+    intro: 'Turn digits and selected lowercase letters into copyable Unicode subscripts. Characters the generator doesn’t support stay as typed.',
+    examples: [
+      { label: 'Input: H2O', text: 'H2O', useCase: 'Only the 2 lowers. The capital H and O stay unchanged.' },
+      { label: 'Input: Xn', text: 'Xn', useCase: 'The lowercase n lowers, but the capital X stays at the baseline.' },
+      { label: 'Input: Ca(OH)2', text: 'Ca(OH)2', useCase: 'A whole-string conversion also lowers the a in Ca. For the formula Ca(OH)₂, convert just the 2 or use a formula editor.' },
+    ],
+    longDescription: `The generator substitutes the digits 0–9 (U+2080–U+2089) and 12 lowercase letters: a, e, h, k, l, m, n, o, p, s, t and x. The available letters include characters up to U+209C (ₜ). Capitals, unsupported letters, parentheses and punctuation stay as typed.
+
+For a chemical formula or variable label, convert only the part that needs to be below the baseline. Typing H2O works as a shortcut because the capital letters stay unchanged; lowercased text or a formula such as Ca(OH)2 can also contain letters that this generator will lower. For schoolwork or publishing that needs precise notation, use your editor’s subscript formatting or equation tool so you can choose exactly what to lower.`,
     faqs: [
-      { question: 'Do all letters have subscript versions?', answer: 'No — only a subset of letters (a, e, h, k, l, m, n, o, p, s, t, x) have Unicode subscript equivalents. Other letters pass through as regular characters.' },
-      { question: 'Are digits included in subscript?', answer: 'Yes — all digits 0–9 have subscript equivalents (₀–₉) from the Unicode Subscripts block.' },
+      { question: 'Which letters does this generator lower?', answer: 'It lowers a, e, h, k, l, m, n, o, p, s, t and x when typed in lowercase. Uppercase and other letters stay as typed.' },
+      { question: 'Are all digits supported?', answer: 'Yes. The tool converts every ASCII digit from 0 to 9 to the corresponding Unicode subscript digit, such as 2 to ₂.' },
+      { question: 'Is this the same as formatting selected text?', answer: 'No. The preview changes every supported character in the input. To lower only one part of a formula, convert that part separately or use your editor’s own subscript formatting.' },
     ],
   },
 

@@ -25,6 +25,7 @@ export async function getStaticPaths() {
 
 const { style } = Astro.props;
 const isMirrored = style.id === 'mirrored-text';
+const showRelatedPlatformTools = isMirrored || ['squared-text', 'bold-gothic-font', 'subscript-text'].includes(style.id);
 const renderExample = (text: string) => isMirrored
   ? mirrorText(text, style.map)
   : transform(text, style.map, style.decorator);
@@ -215,7 +216,7 @@ const schemaList = [
     <!-- Platform support badges -->
     {style.platforms.length > 0 && (
       <section data-scroll="fade-up" class="mt-10">
-        <h2 class="mb-3 text-lg font-semibold text-[var(--color-text)]">{isMirrored ? 'Explore related platform tools' : 'Works on These Platforms'}</h2>
+        <h2 class="mb-3 text-lg font-semibold text-[var(--color-text)]">{showRelatedPlatformTools ? 'Explore related platform tools' : 'Works on These Platforms'}</h2>
         <div class="flex flex-wrap gap-2">
           {style.platforms.map((p) => (
             <a
