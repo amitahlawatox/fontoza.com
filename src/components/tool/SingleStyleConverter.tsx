@@ -4,6 +4,7 @@ import CopyButton from './CopyButton';
 import TextControls from './TextControls';
 import { applyStyle } from './utils/transform';
 import { mirrorText } from '../../lib/unicode/mirror-text';
+import { underlinePlainText } from '../../lib/unicode/plain-underline';
 
 interface Props {
   styleId: string;
@@ -18,6 +19,8 @@ const RECENT_KEY = 'fontoza_recent_styles';
 
 export default function SingleStyleConverter({ styleId, styleName, map, decorator, example }: Props) {
   const isMirrored = styleId === 'mirrored-text';
+  const isPlainUnderline = styleId === 'underline-text';
+  const preserveLines = isMirrored || isPlainUnderline || styleId === 'bold-text';
   const [fontSize, setFontSize] = useState(30);
   const [inputText, setInputText] = useState(example);
 
@@ -43,8 +46,10 @@ export default function SingleStyleConverter({ styleId, styleName, map, decorato
   };
 
   const outputText = useMemo(
-    () => isMirrored ? mirrorText(inputText, map) : applyStyle(inputText, map, decorator),
-    [inputText, map, decorator, isMirrored],
+    () => isMirrored ? mirrorText(inputText, map)
+      : isPlainUnderline ? underlinePlainText(inputText)
+        : applyStyle(inputText, map, decorator),
+    [inputText, map, decorator, isMirrored, isPlainUnderline],
   );
 
   const outputCharCount = [...outputText].length;
@@ -105,7 +110,7 @@ export default function SingleStyleConverter({ styleId, styleName, map, decorato
             wordBreak: 'break-all',
             overflowWrap: 'anywhere',
             fontSize: `${fontSize}px`,
-            ...(isMirrored ? { whiteSpace: 'pre-wrap' } : {}),
+            ...(preserveLines ? { whiteSpace: 'pre-wrap' } : {}),
           }}
         >
           {outputText || (

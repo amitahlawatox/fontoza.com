@@ -9,12 +9,15 @@ import { SQUARED_MAP } from '../src/lib/unicode/maps/squared.ts';
 import { SUBSCRIPT_MAP } from '../src/lib/unicode/maps/subscript.ts';
 import { mirrorText } from '../src/lib/unicode/mirror-text.ts';
 import { toPlainText } from '../src/lib/unicode/plain-text.ts';
+import { underlinePlainText } from '../src/lib/unicode/plain-underline.ts';
 import { transform } from '../src/lib/unicode/transform.ts';
 
 const noCleaning = { removeMarks: false, removeSymbols: false, normalizeWhitespace: false };
 
 test('the font page examples agree with the interactive converters', () => {
   for (const [input, map, expected] of [
+    ['Open 24/7!', BOLD_MAP, '𝐎𝐩𝐞𝐧 𝟐𝟒/𝟕!'],
+    ['Café', BOLD_MAP, '𝐂𝐚𝐟é'],
     ['Mod 7', SQUARED_MAP, '🄼🄾🄳 7'],
     ['Aa 7!', BOLD_GOTHIC_MAP, '𝕬𝖆 7!'],
     ['H2O', SUBSCRIPT_MAP, 'H₂O'],
@@ -25,6 +28,25 @@ test('the font page examples agree with the interactive converters', () => {
     assert.equal(transform(input, map), expected);
     assert.equal(applyStyle(input, map), expected);
   }
+});
+
+test('plain underline styles text, digits and punctuation without touching whitespace', () => {
+  assert.equal(underlinePlainText('Note 2!\t\r\nA B'), 'N̲o̲t̲e̲ 2̲!̲\t\r\nA̲ B̲');
+  assert.equal(underlinePlainText('About Me'), 'A̲b̲o̲u̲t̲ M̲e̲');
+  assert.equal(underlinePlainText('A̲ B'), 'A̲ B̲');
+});
+
+test('plain underline keeps accents together and does not split emoji', () => {
+  assert.equal(underlinePlainText('Cafe\u0301'), 'C̲a̲f̲e\u0301\u0332');
+  assert.equal(underlinePlainText('Studio 👩‍💻'), 'S̲t̲u̲d̲i̲o̲ 👩‍💻');
+  for (const emoji of ['👩‍💻', '🇬🇧', '3️⃣', '👍🏽', '✏️']) {
+    assert.equal(underlinePlainText(`A ${emoji} B`), `A̲ ${emoji} B̲`);
+  }
+});
+
+test('plain underline fallback handles ASCII without damaging other input', () => {
+  assert.equal(underlinePlainText('A 7\nB', null), 'A̲ 7̲\nB̲');
+  assert.equal(underlinePlainText('A 👩‍💻', null), 'A 👩‍💻');
 });
 
 test('mirror effect reverses order and substitutes lookalikes', () => {

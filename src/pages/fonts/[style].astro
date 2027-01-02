@@ -12,6 +12,7 @@ import { CATEGORIES_BY_ID } from '../../lib/categories';
 import { STYLE_CONTENT } from '../../lib/content';
 import { transform } from '../../lib/unicode/transform';
 import { mirrorText } from '../../lib/unicode/mirror-text';
+import { underlinePlainText } from '../../lib/unicode/plain-underline';
 import { generateStyleMeta } from '../../lib/seo/meta';
 import { webPageSchema, faqPageSchema, breadcrumbSchema } from '../../lib/seo/schema';
 import { siteUrl } from '../../lib/site';
@@ -25,10 +26,13 @@ export async function getStaticPaths() {
 
 const { style } = Astro.props;
 const isMirrored = style.id === 'mirrored-text';
-const showRelatedPlatformTools = isMirrored || ['squared-text', 'bold-gothic-font', 'subscript-text'].includes(style.id);
+const isBoldText = style.id === 'bold-text';
+const isPlainUnderline = style.id === 'underline-text';
+const showBeforeAndAfter = isBoldText || isPlainUnderline;
+const showRelatedPlatformTools = isMirrored || showBeforeAndAfter || ['squared-text', 'bold-gothic-font', 'subscript-text'].includes(style.id);
 const renderExample = (text: string) => isMirrored
   ? mirrorText(text, style.map)
-  : transform(text, style.map, style.decorator);
+  : isPlainUnderline ? underlinePlainText(text) : transform(text, style.map, style.decorator);
 
 function getGeneratorHeading(name: string): string {
   if (/\bgenerator$/i.test(name)) return name;
@@ -181,6 +185,18 @@ const schemaList = [
     {style.id === 'italic-font' && <StyleComparison kind="italic" />}
     {style.id === 'zalgo-text' && <StyleComparison kind="zalgo" />}
 
+    {isBoldText && (
+      <p class="mt-4 text-sm leading-relaxed text-[var(--color-text-muted)]">
+        Formatting a chat message? <a href="/platform/discord-font-generator/#discord-bold" class="text-indigo-700 underline dark:text-indigo-300">See how to use native bold in Discord</a> without replacing the letters.
+      </p>
+    )}
+    {isPlainUnderline && (
+      <p class="mt-4 text-sm leading-relaxed text-[var(--color-text-muted)]">
+        This tool adds a line without changing the letter style. If you want both thicker letters and a line, use <a href="/fonts/bold-underline-text/" class="text-indigo-700 underline dark:text-indigo-300">Bold Underline</a>.
+        In Discord chat, you can use <a href="https://support.discord.com/hc/en-us/articles/210298617-Markdown-Text-101-Chat-Formatting-Bold-Italic-Underline" class="text-indigo-700 underline dark:text-indigo-300">Discord’s own underline formatting</a> instead.
+      </p>
+    )}
+
     {symbolCollection && (
       <aside class="mt-6 flex flex-col gap-3 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-5 dark:border-indigo-900/50 dark:bg-indigo-950/20 sm:flex-row sm:items-center sm:justify-between">
         <div>
@@ -203,7 +219,11 @@ const schemaList = [
           {examples.map((example) => (
             <article class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
               <h3 class="text-sm font-semibold text-[var(--color-text)]">{example.label}</h3>
+              {showBeforeAndAfter && (
+                <p class="mt-2 break-words text-sm text-[var(--color-text-muted)]"><strong>Type:</strong> {example.text}</p>
+              )}
               <p class="mt-2 break-words text-lg text-[var(--color-text)]">
+                {showBeforeAndAfter && <span class="mr-1 text-sm font-semibold">Copy:</span>}
                 {renderExample(example.text)}
               </p>
               <p class="mt-2 text-xs leading-relaxed text-[var(--color-text-muted)]">{example.useCase}</p>

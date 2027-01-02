@@ -81,65 +81,37 @@ Related styles worth exploring: Bold Cursive gives the same flowing script but w
     metaTitle: 'Bold Text Generator - Copy & Paste Unicode | Fontoza',
     metaDescription: 'Turn normal letters and numbers into copyable Unicode bold text. Preview bold names, bios, captions and headings, then copy them free.',
     heading: 'Bold Text Generator',
-    intro: 'Convert ordinary letters and digits to copyable Mathematical Bold Unicode for names, profile labels, captions and short headings.',
+    intro: 'Type your text, then copy bold Unicode letters and numbers. Use this for a short label in a plain-text field; if the app has a Bold button, use that instead.',
     examples: [
-      { label: 'Profile heading', text: 'Content Creator', useCase: 'Give a short role or niche label stronger visual hierarchy.' },
-      { label: 'Announcement', text: 'NEW VIDEO 2026', useCase: 'Create a high-contrast launch line with supported bold digits.' },
-      { label: 'Call to action', text: 'FOLLOW FOR MORE', useCase: 'Emphasize a compact action phrase without uploading an image.' },
+      { label: 'Profile label', text: 'Art by Maya', useCase: 'Copy just the label and write the rest of the bio in ordinary text.' },
+      { label: 'Letters and numbers', text: 'Open 24/7!', useCase: 'The letters and digits change; the slash, exclamation mark and space do not.' },
+      { label: 'Accented letters', text: 'Café', useCase: 'The é stays as typed because this tool maps only A–Z, a–z and 0–9.' },
     ],
-    longDescription: `Bold text is one of the most universally understood signals in typography: it means "this is important." But on platforms like Instagram, Twitter, TikTok, and most messaging apps, you cannot apply bold formatting through the interface — there is no bold button, no Ctrl+B shortcut. That is where Unicode Mathematical Bold characters come in.
+    longDescription: `If you type “Open 24/7!”, you get “𝐎𝐩𝐞𝐧 𝟐𝟒/𝟕!”. The tool replaces the letters and digits with their Unicode Mathematical Bold equivalents. It doesn’t attach formatting to the original text. That is why the bold-looking letters can travel with the text into a field that accepts them.
 
-The Unicode Mathematical Bold block (starting at U+1D400) contains dedicated bold versions of every letter A through Z and a through z, plus digits 0 through 9. These are distinct Unicode characters that inherently look bold — they are not styled bold by CSS or HTML, they are visually heavy characters in their own right. This means they appear bold everywhere: in bios, captions, comments, tweets, messages, and any other text field that accepts Unicode.
+Use native bold for documents, rich-text editors and chat fields that support it. Native bold keeps the original letters intact, which helps people search, edit or read the text with assistive technology. If you only want one phrase to stand out in a plain-text bio, convert just that phrase and keep the rest of the bio in ordinary letters.
 
-Why use bold text on social media? Attention. In a feed or comment section where everything looks the same, bold text is a pattern interrupt. Your eye naturally lands on heavier text before lighter text. Product sellers use bold Unicode in listing titles on Facebook Marketplace and Instagram Shopping. Coaches use bold text to emphasize their tagline in their bio. Content creators use it to make key phrases stand out in long captions.
-
-On Instagram, a common strategy is to combine styles: write your name in bold Unicode, your profession in cursive Unicode, and your call to action in regular text. The visual hierarchy this creates communicates information in the fraction of a second before a visitor decides whether to read more or scroll away.
-
-For Discord users, bold Unicode is useful because it combines with Discord's own Markdown bold. If you wrap bold Unicode text in **asterisks**, it gets double-processed — the Unicode characters are already visually bold, and Discord's renderer makes them even more prominent. The resulting text is exceptionally heavy, useful for rules channels, announcement bots, and important notices.
-
-On Twitter and X, bold Unicode text is a way to create visual emphasis that Markdown cannot achieve, since Twitter does not support any Markdown formatting at all. A thread that uses bold Unicode for its key claims reads more like a formatted article than a stream of tweets — this tends to improve time-on-page and quote-tweet rates.
-
-YouTube channel descriptions benefit from bold Unicode as structural headers. Since YouTube video descriptions do not support HTML or Markdown, Unicode bold is the only way to create visually distinct section headers that guide viewers to the timestamps and links they need.
-
-The Mathematical Bold block maps cleanly: every letter has a corresponding bold character, and digits 0–9 map to bold digits (𝟎–𝟗). Punctuation and special characters are not in this block and pass through unchanged. This is intentional — mixed bold letters and regular punctuation looks natural and readable.
-
-For situations where you want bold with additional styling, consider Bold Italic (𝑨𝒃𝒄) for expressive emphasis, Sans-Serif Bold (𝗔𝗯𝗰) for a cleaner modern look, or Bold Cursive (𝓐𝓫𝓬) for elegant weight. Each serves a slightly different aesthetic need.
-
-Performance note: in A/B tests run by social media marketing researchers, posts featuring bold Unicode text in the first sentence of the caption consistently outperform posts without it in terms of "See More" clicks. The reason is simple — visual differentiation creates curiosity. When your caption looks different from every other caption, users pause long enough to read it.
-
-One thing to keep in mind: Unicode bold characters are not the same as semantic HTML bold. Search engines understand strong/em tags as indicating importance. They do not understand that 𝐇𝐞𝐥𝐥𝐨 is the same word as Hello. For SEO purposes on web pages, use proper HTML bold tags. For social media and messaging apps where you want visual bold, Unicode is the perfect solution.`,
+Paste a short sample into the exact field before replacing an existing bio or caption. Different devices can display the characters differently or show empty boxes, and some fields can reject them. Don’t use styled letters for a username, an address or something people need to find by typing the original words.`,
     faqs: [
       {
-        question: 'Why does bold text work in Instagram bio and captions?',
-        answer: 'Unicode Mathematical Bold characters are distinct characters in the Unicode standard — they just happen to look bold. Since Instagram renders all Unicode characters, these appear bold for every viewer, regardless of their device or app version.',
+        question: 'Can I paste bold text into an Instagram bio?',
+        answer: 'Try a short sample in the bio or display name and preview it before saving. Support depends on the field, app and device. Leave your @handle and important information in ordinary text.',
       },
       {
-        question: 'Is Unicode bold text the same as pressing Ctrl+B?',
-        answer: 'No — Ctrl+B applies a font-weight CSS style that only works in HTML environments. Unicode bold characters are actual characters that look heavy by design. Ctrl+B bold does not survive copy-paste into Instagram or Twitter, but Unicode bold does.',
-      },
-      {
-        question: 'Does bold text count as more characters on Twitter?',
-        answer: 'Yes. Most Unicode Mathematical Bold characters are in the supplementary plane (above U+FFFF), so Twitter counts each one as 2 characters toward your 280-character limit. A 10-letter bold word uses 20 of your character budget.',
-      },
-      {
-        question: 'Can I use bold text in my Instagram display name?',
-        answer: 'Yes. Both your display name (the one shown on your profile) and your username (the @handle) support Unicode. Display names support all Unicode, including bold. The @handle is limited to Latin letters, numbers, periods, and underscores.',
+        question: 'Is this the same as pressing Ctrl+B?',
+        answer: 'No. In an editor that supports formatting, Ctrl+B can style ordinary letters without changing them. Fontoza substitutes different Unicode characters for the supported letters and digits.',
       },
       {
         question: 'What is the difference between bold and sans-serif bold?',
         answer: 'Regular bold (𝐀𝐛𝐜) uses the Mathematical Bold block, which has a serif style. Sans-Serif Bold (𝗔𝗯𝗰) uses the Mathematical Sans-Serif Bold block, which has clean lines without serifs. Sans-serif bold looks more modern and geometric; regular bold feels more traditional.',
       },
       {
-        question: 'Does bold Unicode work in Discord?',
-        answer: 'Yes, and you can combine it with Discord Markdown. Wrapping bold Unicode text in **double asterisks** makes it go through Discord\'s bold renderer as well, producing double-bold text that is very visually prominent.',
+        question: 'Do I need this tool to make a Discord chat message bold?',
+        answer: 'No. In normal Discord chat, type **your words** to use native bold. The generator is for short decorative text you want to try in a compatible plain-text field.',
       },
       {
-        question: 'Will bold Unicode text show up in Google searches?',
-        answer: 'Google indexes Unicode bold characters as separate characters, not as the letter they represent. So a page with 𝐇𝐞𝐥𝐥𝐨 will not rank for the search "Hello" unless it also contains the regular word. Use Unicode bold for visual purposes only, not for SEO.',
-      },
-      {
-        question: 'Are there any bold characters that are missing from this generator?',
-        answer: 'Numbers 0–9 have bold versions (𝟎–𝟗). All 52 letters (A–Z, a–z) are covered. Most punctuation marks do not have dedicated bold Unicode equivalents and pass through as regular characters, which is the standard and expected behavior.',
+        question: 'Which characters does this tool change?',
+        answer: 'It changes A–Z, a–z and 0–9. Spaces, line breaks, punctuation and other characters pass through. A single accented letter such as é stays unchanged; if the accent is a separate mark, the base letter changes and the accent stays.',
       },
     ],
   },
@@ -676,31 +648,31 @@ This style is extremely popular in East Asian internet culture, K-pop fan commun
     metaTitle: 'Underline Text Generator - Copy & Paste | Fontoza',
     metaDescription: 'Type any text and add a copyable Unicode underline instantly. Preview underlined names, bios and captions, then paste them into supported apps.',
     heading: 'Underline Text Generator',
-    intro: 'Type ordinary text to add a copyable Unicode underline for names, bios, captions, labels, and messages without uploading an image.',
+    intro: 'Type text to add a copyable underline without making the letters bold. Spaces, line breaks and emoji stay as typed in this tool.',
     examples: [
-      { label: 'Profile heading', text: 'About Me', useCase: 'Underline a compact section label in a social profile.' },
-      { label: 'Caption emphasis', text: 'Read This', useCase: 'Draw attention to a short phrase where native underline is unavailable.' },
-      { label: 'Server label', text: 'Announcements', useCase: 'Create a visible category label for a message or community post.' },
+      { label: 'Profile label', text: 'About Me', useCase: 'The letters are underlined, while the space keeps a gap between the words.' },
+      { label: 'Short reminder', text: 'Note 2!', useCase: 'The underline goes under the letters, the digit and the exclamation mark.' },
+      { label: 'Label with emoji', text: 'Studio 👩‍💻', useCase: 'The text gets an underline but the joined emoji stays in one piece.' },
     ],
-    longDescription: `Underline text uses Unicode combining character U+0332 (Combining Low Line) placed after each letter to draw an underline. Like the strikethrough combining character, this works anywhere Unicode renders — producing underlined text in platforms that have no native underline formatting option.
+    longDescription: `This tool adds U+0332 (Combining Low Line) after each supported visible character. For example, A becomes A̲. It doesn’t draw a continuous border and won’t turn text into a link. On supported browsers, a letter and its accent are kept together, and the tool leaves emoji, whitespace and existing low lines alone.
 
-Instagram, TikTok, and Twitter have no built-in underline support for regular text fields. Unicode combining underline fills this gap. It is particularly useful for highlighting URLs that cannot be made into actual hyperlinks (Instagram bios), emphasizing key terms in captions, or creating visual structure in longer posts.
-
-Discord has native underline Markdown (__text__), but Unicode combining underline creates a visually different effect — it can be combined with Unicode font styles in ways Discord's Markdown cannot, and it produces a slightly different visual position and thickness.
-
-Combining underline with other styles creates a range of useful effects: bold underline for strong headings, cursive underline for elegant emphasis, and gothic underline for dramatic structure.`,
+If the underline looks broken after pasting, try one short word first. The receiving app’s font decides where to draw each mark, so the line may show gaps, sit at different heights, or disappear. If the app offers native underline, use that for continuous formatting. Don’t decorate a link people need to click or a name people need to search for.`,
     faqs: [
       {
         question: 'How does Unicode underline work?',
-        answer: 'The generator adds combining character U+0332 after each letter, which draws a low line (underline) under the preceding character. This produces underlined text that works anywhere Unicode renders.',
+        answer: 'The generator adds a separate combining mark after each supported visible character. Copying the output copies those marks too. The destination app may display them differently from this preview.',
       },
       {
-        question: 'Does underline work in Instagram?',
-        answer: 'Yes. Unicode combining underline renders correctly in Instagram bios and captions, providing underlined text on a platform with no native underline formatting.',
+        question: 'Why are there gaps in the underline?',
+        answer: 'Spaces are not marked, and some fonts leave gaps even between underlined letters. For a continuous line, use native underline where it is available.',
       },
       {
         question: 'Is this different from Discord\'s __underline__ Markdown?',
-        answer: 'Yes. Discord\'s Markdown underline only works inside Discord. Unicode combining underline works anywhere and can be combined with Unicode font styles.',
+        answer: 'Yes. In normal Discord chat, typing __text__ applies native underline. This tool instead inserts Unicode marks, which can be pasted into compatible plain-text fields.',
+      },
+      {
+        question: 'Why did the tool leave my text unchanged?',
+        answer: 'Emoji and spaces are intentionally ignored. Older browsers that cannot keep accents and emoji together only style basic ASCII input, so a mixed line may be left unchanged.',
       },
     ],
   },
