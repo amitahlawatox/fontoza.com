@@ -5,6 +5,7 @@ import TextControls from './TextControls';
 import { applyStyle } from './utils/transform';
 import { mirrorText } from '../../lib/unicode/mirror-text';
 import { underlinePlainText } from '../../lib/unicode/plain-underline';
+import { toSubscriptDigits } from '../../lib/unicode/maps/subscript';
 
 interface Props {
   styleId: string;
@@ -20,9 +21,11 @@ const RECENT_KEY = 'fontoza_recent_styles';
 export default function SingleStyleConverter({ styleId, styleName, map, decorator, example }: Props) {
   const isMirrored = styleId === 'mirrored-text';
   const isPlainUnderline = styleId === 'underline-text';
-  const preserveLines = isMirrored || isPlainUnderline || styleId === 'bold-text';
+  const isSubscript = styleId === 'subscript-text';
+  const preserveLines = isMirrored || isPlainUnderline || isSubscript || styleId === 'bold-text';
   const [fontSize, setFontSize] = useState(30);
   const [inputText, setInputText] = useState(example);
+  const [digitsOnly, setDigitsOnly] = useState(false);
 
   // Restore saved text after hydration so the server and first client render match.
   useEffect(() => {
@@ -48,8 +51,9 @@ export default function SingleStyleConverter({ styleId, styleName, map, decorato
   const outputText = useMemo(
     () => isMirrored ? mirrorText(inputText, map)
       : isPlainUnderline ? underlinePlainText(inputText)
-        : applyStyle(inputText, map, decorator),
-    [inputText, map, decorator, isMirrored, isPlainUnderline],
+        : isSubscript && digitsOnly ? toSubscriptDigits(inputText)
+          : applyStyle(inputText, map, decorator),
+    [inputText, map, decorator, isMirrored, isPlainUnderline, isSubscript, digitsOnly],
   );
 
   const outputCharCount = [...outputText].length;
@@ -89,6 +93,18 @@ export default function SingleStyleConverter({ styleId, styleName, map, decorato
         minSize={18}
         maxSize={48}
       />
+
+      {isSubscript && (
+        <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-[var(--color-text)]">
+          <input
+            type="checkbox"
+            checked={digitsOnly}
+            onChange={(event) => setDigitsOnly(event.currentTarget.checked)}
+            className="size-5 shrink-0 accent-indigo-600"
+          />
+          <span>Convert digits only <span className="text-[var(--color-text-muted)]">(keep letters unchanged)</span></span>
+        </label>
+      )}
 
       {/* Output preview card */}
       <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-6">

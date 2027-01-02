@@ -13,6 +13,7 @@ import { STYLE_CONTENT } from '../../lib/content';
 import { transform } from '../../lib/unicode/transform';
 import { mirrorText } from '../../lib/unicode/mirror-text';
 import { underlinePlainText } from '../../lib/unicode/plain-underline';
+import { toSubscriptDigits } from '../../lib/unicode/maps/subscript';
 import { generateStyleMeta } from '../../lib/seo/meta';
 import { webPageSchema, faqPageSchema, breadcrumbSchema } from '../../lib/seo/schema';
 import { siteUrl } from '../../lib/site';
@@ -28,6 +29,7 @@ const { style } = Astro.props;
 const isMirrored = style.id === 'mirrored-text';
 const isBoldText = style.id === 'bold-text';
 const isPlainUnderline = style.id === 'underline-text';
+const isSubscript = style.id === 'subscript-text';
 const showBeforeAndAfter = isBoldText || isPlainUnderline;
 const showRelatedPlatformTools = isMirrored || showBeforeAndAfter || ['squared-text', 'bold-gothic-font', 'subscript-text'].includes(style.id);
 const renderExample = (text: string) => isMirrored
@@ -179,7 +181,7 @@ const schemaList = [
       styleName={style.name}
       map={style.map as Record<string, string>}
       decorator={decoratorName}
-      example="Hello World"
+      example={isSubscript ? 'Ca(OH)2' : 'Hello World'}
     />
 
     {style.id === 'italic-font' && <StyleComparison kind="italic" />}
@@ -195,6 +197,14 @@ const schemaList = [
         This tool adds a line without changing the letter style. If you want both thicker letters and a line, use <a href="/fonts/bold-underline-text/" class="text-indigo-700 underline dark:text-indigo-300">Bold Underline</a>.
         In Discord chat, you can use <a href="https://support.discord.com/hc/en-us/articles/210298617-Markdown-Text-101-Chat-Formatting-Bold-Italic-Underline" class="text-indigo-700 underline dark:text-indigo-300">Discord’s own underline formatting</a> instead.
       </p>
+    )}
+
+    {isSubscript && (
+      <section class="mt-6 space-y-2 text-sm leading-relaxed text-[var(--color-text-muted)]" aria-labelledby="subscript-formula">
+        <h2 id="subscript-formula" class="text-lg font-semibold text-[var(--color-text)]">Keep the letters in a chemical formula</h2>
+        <p>Type <code>Ca(OH)2</code> and tick <strong>Convert digits only</strong> to get <code>{toSubscriptDigits('Ca(OH)2')}</code>. Leave it unticked for a variable such as <code>Xn</code>, which becomes <code>{renderExample('Xn')}</code>.</p>
+        <p>The tool lowers every digit you enter; it cannot tell a subscript from a leading number. For <code>2H₂O</code>, convert <code>H2O</code>, then add the leading <code>2</code> yourself. If a number should sit above the line instead, use the <a href="/fonts/superscript-text/" class="text-indigo-700 underline dark:text-indigo-300">Superscript Text generator</a>.</p>
+      </section>
     )}
 
     {symbolCollection && (

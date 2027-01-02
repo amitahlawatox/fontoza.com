@@ -943,15 +943,15 @@ Combining marks depend on the receiving app and font, so line position and conti
     examples: [
       { label: 'Input: H2O', text: 'H2O', useCase: 'Only the 2 lowers. The capital H and O stay unchanged.' },
       { label: 'Input: Xn', text: 'Xn', useCase: 'The lowercase n lowers, but the capital X stays at the baseline.' },
-      { label: 'Input: Ca(OH)2', text: 'Ca(OH)2', useCase: 'A whole-string conversion also lowers the a in Ca. For the formula Ca(OH)₂, convert just the 2 or use a formula editor.' },
+      { label: 'Input: Ca(OH)2', text: 'Ca(OH)2', useCase: 'With the box unticked, the a also lowers. Tick Convert digits only to get Ca(OH)₂.' },
     ],
     longDescription: `The generator substitutes the digits 0–9 (U+2080–U+2089) and 12 lowercase letters: a, e, h, k, l, m, n, o, p, s, t and x. The available letters include characters up to U+209C (ₜ). Capitals, unsupported letters, parentheses and punctuation stay as typed.
 
-For a chemical formula or variable label, convert only the part that needs to be below the baseline. Typing H2O works as a shortcut because the capital letters stay unchanged; lowercased text or a formula such as Ca(OH)2 can also contain letters that this generator will lower. For schoolwork or publishing that needs precise notation, use your editor’s subscript formatting or equation tool so you can choose exactly what to lower.`,
+For a chemical formula with lowercase letters, turn on Convert digits only so letters like the a in Ca stay on the baseline. For schoolwork or publishing that needs precise notation, use your editor's subscript formatting or equation tool so you can choose exactly what to lower.`,
     faqs: [
       { question: 'Which letters does this generator lower?', answer: 'It lowers a, e, h, k, l, m, n, o, p, s, t and x when typed in lowercase. Uppercase and other letters stay as typed.' },
       { question: 'Are all digits supported?', answer: 'Yes. The tool converts every ASCII digit from 0 to 9 to the corresponding Unicode subscript digit, such as 2 to ₂.' },
-      { question: 'Is this the same as formatting selected text?', answer: 'No. The preview changes every supported character in the input. To lower only one part of a formula, convert that part separately or use your editor’s own subscript formatting.' },
+      { question: 'Is this the same as formatting selected text?', answer: 'No. Each mode applies to the whole input. To lower just certain digits, convert that part separately or use your editor’s own subscript formatting.' },
     ],
   },
 

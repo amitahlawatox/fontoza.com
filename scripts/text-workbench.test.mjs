@@ -6,7 +6,7 @@ import { BOLD_MAP } from '../src/lib/unicode/maps/bold.ts';
 import { BOLD_GOTHIC_MAP } from '../src/lib/unicode/maps/bold-gothic.ts';
 import { MIRRORED_MAP } from '../src/lib/unicode/maps/mirrored.ts';
 import { SQUARED_MAP } from '../src/lib/unicode/maps/squared.ts';
-import { SUBSCRIPT_MAP } from '../src/lib/unicode/maps/subscript.ts';
+import { SUBSCRIPT_MAP, toSubscriptDigits } from '../src/lib/unicode/maps/subscript.ts';
 import { mirrorText } from '../src/lib/unicode/mirror-text.ts';
 import { toPlainText } from '../src/lib/unicode/plain-text.ts';
 import { underlinePlainText } from '../src/lib/unicode/plain-underline.ts';
@@ -28,6 +28,12 @@ test('the font page examples agree with the interactive converters', () => {
     assert.equal(transform(input, map), expected);
     assert.equal(applyStyle(input, map), expected);
   }
+});
+
+test('subscript digits-only mode preserves letters, line breaks, and keycap emoji', () => {
+  assert.equal(toSubscriptDigits('Ca(OH)2\nNa2SO4 and H₂O'), 'Ca(OH)₂\nNa₂SO₄ and H₂O');
+  assert.equal(toSubscriptDigits('0123456789'), '₀₁₂₃₄₅₆₇₈₉');
+  assert.equal(toSubscriptDigits('1\uFE0F\u20E3 2\u20E3 3'), '1\uFE0F\u20E3 2\u20E3 ₃');
 });
 
 test('plain underline styles text, digits and punctuation without touching whitespace', () => {
